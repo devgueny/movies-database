@@ -19,6 +19,7 @@ export default function App({ children }: { children: ReactNode }) {
             </div>
           </header>
           <main className="overflow-scroll px-10">{children}</main>
+          <footer className="h-16"></footer>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

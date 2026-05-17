@@ -17,9 +17,10 @@ import Link from "next/link";
 import { TopCast } from "./TopCast";
 import { getCachedPalette } from "@/lib/color-utils";
 import { getPosterUrl } from "@/lib/tmdb-images";
-import { getSimilar } from "@/lib/tmdb";
+import { getSimilar, getWatchProviders } from "@/lib/tmdb";
 import { DiscoverSection } from "../home/DiscoverSection";
 import { Reviews } from "./Reviews";
+import { WatchProviders } from "./WatchProviders";
 
 export async function MediaDisplay({
   media,
@@ -65,6 +66,11 @@ export async function MediaDisplay({
     : null;
 
   const similar = await getSimilar(
+    isMovie ? "movie" : "tv",
+    media.id.toString(),
+  );
+
+  const providers = await getWatchProviders(
     isMovie ? "movie" : "tv",
     media.id.toString(),
   );
@@ -128,7 +134,10 @@ export async function MediaDisplay({
             </CardContent>
           </Card>
         </div>
-        <p>{youtubeUrl}</p>
+        <div className="flex w-1/4 shrink-0 flex-col gap-4">
+          <TypographyH4>Where to Watch</TypographyH4>
+          <div className="bg-accent h-full w-full rounded-3xl"></div>
+        </div>
       </div>
       <TopCast media={media} />
 
@@ -139,12 +148,7 @@ export async function MediaDisplay({
         icon={StarsIcon}
         results={similar}
       />
-      <p className="">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam
-        aliquid corporis nobis amet illum adipisci, animi id commodi cupiditate
-        hic quisquam porro. Numquam nostrum laborum neque, inventore aperiam
-        sunt soluta?
-      </p>
+      {/* <WatchProviders providers={providers} /> */}
     </div>
   );
 }

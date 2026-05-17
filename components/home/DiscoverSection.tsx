@@ -14,12 +14,10 @@ export function DiscoverSection({
   title,
   icon,
   results,
-  mediaType,
 }: {
   title: string;
   icon: IconSvgElement;
   results: DisplayMedia[];
-  mediaType?: MediaType;
 }) {
   return (
     <Section title={title} icon={icon}>

@@ -65,3 +65,17 @@ export function formatReviewDate(dateString: string) {
 
   return `${month} ${day}${getOrdinal(Number(day))}, ${year}`;
 }
+
+export function getCountryName(code: string) {
+  try {
+    return new Intl.DisplayNames(["en"], {
+      type: "region",
+    }).of(code);
+  } catch {
+    return code;
+  }
+}
+
+export function getProviderLogo(path: string) {
+  return `https://image.tmdb.org/t/p/w92${path}`;
+}

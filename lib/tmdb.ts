@@ -9,6 +9,7 @@ import {
   SearchResponse,
   TVDetails,
   TVShow,
+  WatchProvidersResponse,
 } from "@/types/tmdb";
 
 const BASE_URL = "https://api.themoviedb.org/3";
@@ -121,4 +122,8 @@ export async function getSimilar(
 
 export async function getReviews(type: MediaType, id: string) {
   return tmdbFetch<PaginatedResponse<Review>>(`/${type}/${id}/reviews`);
+}
+
+export async function getWatchProviders(type: MediaType, id: string) {
+  return tmdbFetch<WatchProvidersResponse>(`/${type}/${id}/watch/providers`);
 }

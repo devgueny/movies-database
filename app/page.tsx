@@ -7,7 +7,10 @@ import {
   getTrending,
   getUpcomingMovies,
 } from "@/lib/tmdb";
-import { ArrowUpRight02Icon } from "@hugeicons/core-free-icons";
+import {
+  ArrowUpRight02Icon,
+  FavouriteCircleIcon,
+} from "@hugeicons/core-free-icons";
 
 export default async function HomePage() {
   const trending = await getTrending();
@@ -28,27 +31,23 @@ export default async function HomePage() {
         />
         <DiscoverSection
           title="Popular Movies"
-          icon={ArrowUpRight02Icon}
+          icon={FavouriteCircleIcon}
           results={popularMovies.results}
-          mediaType="movie"
         />
         <DiscoverSection
           title="Popular Shows"
-          icon={ArrowUpRight02Icon}
+          icon={FavouriteCircleIcon}
           results={popularTV.results}
-          mediaType="tv"
         />
         <DiscoverSection
           title="Upcoming Movies"
           icon={ArrowUpRight02Icon}
           results={upcomingMovies.results}
-          mediaType="movie"
         />
         <DiscoverSection
           title="Upcoming Shows"
           icon={ArrowUpRight02Icon}
           results={anticipatedTV.results}
-          mediaType="tv"
         />
       </div>
     </main>
