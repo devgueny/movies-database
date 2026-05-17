@@ -5,6 +5,7 @@ import {
   Movie,
   MovieDetails,
   PaginatedResponse,
+  Review,
   SearchResponse,
   TVDetails,
   TVShow,
@@ -90,4 +91,34 @@ export async function getUpcomingMovies() {
 
 export async function getAnticipatedTV() {
   return tmdbFetch<PaginatedResponse<TVShow>>("/tv/on_the_air");
+}
+
+// export async function getSimilar(type: "movie" | "tv", id: string) {
+//   return tmdbFetch<PaginatedResponse<Movie | TVShow>>(`/${type}/${id}/similar`);
+// }
+
+export async function getSimilar(
+  type: MediaType,
+  id: string,
+): Promise<DisplayMedia[]> {
+  const [recommendations, similar] = await Promise.all([
+    tmdbFetch<PaginatedResponse<DisplayMedia>>(
+      `/${type}/${id}/recommendations`,
+    ),
+    tmdbFetch<PaginatedResponse<DisplayMedia>>(`/${type}/${id}/similar`),
+  ]);
+
+  const merged = [...recommendations.results, ...similar.results];
+
+  // remove duplicates
+  const unique = Array.from(
+    new Map(merged.map((item) => [item.id, item])).values(),
+  );
+
+  // optional quality boost
+  return unique.sort((a, b) => b.vote_average - a.vote_average);
+}
+
+export async function getReviews(type: MediaType, id: string) {
+  return tmdbFetch<PaginatedResponse<Review>>(`/${type}/${id}/reviews`);
 }

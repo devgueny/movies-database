@@ -35,3 +35,33 @@ export function getContentRating(
       ?.rating ?? null
   );
 }
+
+export function formatReviewDate(dateString: string) {
+  const date = new Date(dateString);
+
+  const day = new Intl.DateTimeFormat("en-US", {
+    day: "numeric",
+  }).format(date);
+
+  const month = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+  }).format(date);
+
+  const year = date.getFullYear();
+
+  const getOrdinal = (n: number) => {
+    if (n > 3 && n < 21) return "th";
+    switch (n % 10) {
+      case 1:
+        return "st";
+      case 2:
+        return "nd";
+      case 3:
+        return "rd";
+      default:
+        return "th";
+    }
+  };
+
+  return `${month} ${day}${getOrdinal(Number(day))}, ${year}`;
+}

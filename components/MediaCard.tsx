@@ -9,20 +9,11 @@ import { TypographySmall } from "./typography/TypographySmall";
 interface Props {
   media: DisplayMedia;
   priority?: boolean;
-  sectionMediaType?: MediaType;
 }
 
-export default function MediaCard({
-  media,
-  sectionMediaType,
-  priority = false,
-}: Props) {
-  const mediaType =
-    media.media_type != null ? media.media_type : sectionMediaType;
-  const mediaTypePath =
-    mediaType == "movie" ? "movies" : mediaType == "tv" ? "shows" : "people";
-
+export default function MediaCard({ media, priority = false }: Props) {
   const isMovie = "title" in media;
+  const mediaTypePath = isMovie ? "movies" : "shows";
 
   const year = isMovie
     ? media.release_date?.slice(0, 4)
@@ -36,7 +27,7 @@ export default function MediaCard({
         <MediaPoster media={media} priority={priority} />
       </Link>
       <div className="flex items-center justify-center gap-1">
-        {mediaType == "movie" ? (
+        {isMovie ? (
           <HugeiconsIcon icon={FilmRoll02Icon} size={12} />
         ) : (
           <HugeiconsIcon icon={Tv01Icon} size={12} />

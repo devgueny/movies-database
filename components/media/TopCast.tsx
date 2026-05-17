@@ -58,7 +58,7 @@ function CastCard({ person }: { person: CastMember }) {
     : null;
 
   return (
-    <Card className="border-0! p-0 ring-0!">
+    <Card className="border-0! bg-transparent! p-0 ring-0!">
       <CardContent className="flex flex-col items-center gap-2 p-0">
         <div className="relative aspect-2/3 w-full overflow-hidden rounded-2xl">
           {imageUrl ? (

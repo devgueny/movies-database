@@ -38,11 +38,7 @@ export function DiscoverSection({
               key={media.id}
               className="basis-1/2 pl-4 lg:basis-1/7"
             >
-              <MediaCard
-                media={media}
-                sectionMediaType={mediaType}
-                priority={index < 4}
-              />
+              <MediaCard media={media} priority={index < 4} />
             </CarouselItem>
           ))}
           {/* </div> */}

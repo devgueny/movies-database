@@ -4,6 +4,7 @@ import {
   AddSquareIcon,
   Bookmark02Icon,
   PlayListIcon,
+  StarsIcon,
   Tick02Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -16,6 +17,9 @@ import Link from "next/link";
 import { TopCast } from "./TopCast";
 import { getCachedPalette } from "@/lib/color-utils";
 import { getPosterUrl } from "@/lib/tmdb-images";
+import { getSimilar } from "@/lib/tmdb";
+import { DiscoverSection } from "../home/DiscoverSection";
+import { Reviews } from "./Reviews";
 
 export async function MediaDisplay({
   media,
@@ -59,6 +63,11 @@ export async function MediaDisplay({
   const youtubeUrl = trailer
     ? `https://youtube.com/watch?v=${trailer.key}`
     : null;
+
+  const similar = await getSimilar(
+    isMovie ? "movie" : "tv",
+    media.id.toString(),
+  );
   return (
     <div className="flex flex-col gap-6">
       {dominantColor && (
@@ -122,6 +131,14 @@ export async function MediaDisplay({
         <p>{youtubeUrl}</p>
       </div>
       <TopCast media={media} />
+
+      <Reviews isMovie={isMovie} mediaId={media.id.toString()} />
+
+      <DiscoverSection
+        title={`Similar ${isMovie ? "Movies" : "Shows"}`}
+        icon={StarsIcon}
+        results={similar}
+      />
       <p className="">
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam
         aliquid corporis nobis amet illum adipisci, animi id commodi cupiditate
