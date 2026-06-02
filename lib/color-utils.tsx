@@ -1,27 +1,18 @@
 import { getPalette } from "colorthief";
-import { cacheTag } from "next/cache";
 
-export async function getCachedPalette(imageUrl: string) {
-  "use cache";
+export async function getPaletteFromImage(imageUrl: string) {
+  const response = await fetch(imageUrl, {
+    next: {
+      revalidate: 60 * 60 * 24 * 30,
+    },
+  });
 
-  cacheTag(`palette-${imageUrl}`);
+  const buffer = Buffer.from(await response.arrayBuffer());
 
-  try {
-    const response = await fetch(imageUrl);
+  const palette = await getPalette(buffer, {
+    colorCount: 5,
+    quality: 10,
+  });
 
-    if (!response.ok) {
-      throw new Error("Failed to fetch image");
-    }
-
-    const buffer = Buffer.from(await response.arrayBuffer());
-
-    const palette = await getPalette(Buffer.from(buffer), {
-      colorCount: 5,
-      quality: 10,
-    });
-
-    return palette?.map((color) => color.hex());
-  } catch (error) {
-    console.error("Color extraction failed:", error);
-  }
+  return palette?.map((color) => color.hex());
 }

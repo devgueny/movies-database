@@ -1,26 +1,16 @@
+import { getPaletteFromImage } from "@/lib/color-utils";
+import { getSimilar, getWatchProviders } from "@/lib/tmdb";
+import { getPosterUrl } from "@/lib/tmdb-images";
 import { formatMinutes, getContentRating } from "@/lib/utils";
 import { MovieDetails, TVDetails } from "@/types/tmdb";
-import {
-  AddSquareIcon,
-  Bookmark02Icon,
-  PlayListIcon,
-  StarsIcon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import { StarsIcon } from "@hugeicons/core-free-icons";
+import { DiscoverSection } from "../home/DiscoverSection";
 import MediaPoster from "../MediaPoster";
 import { TypographyH1 } from "../typography/TypographyH1";
 import { TypographyH4 } from "../typography/TypographyH4";
-import { Button } from "../ui/button";
-import { Card, CardContent } from "../ui/card";
-import Link from "next/link";
-import { TopCast } from "./TopCast";
-import { getCachedPalette } from "@/lib/color-utils";
-import { getPosterUrl } from "@/lib/tmdb-images";
-import { getSimilar, getWatchProviders } from "@/lib/tmdb";
-import { DiscoverSection } from "../home/DiscoverSection";
+import { MediaActions } from "./MediaActions";
 import { Reviews } from "./Reviews";
-import { WatchProviders } from "./WatchProviders";
+import { TopCast } from "./TopCast";
 
 export async function MediaDisplay({
   media,
@@ -28,7 +18,7 @@ export async function MediaDisplay({
   media: MovieDetails | TVDetails;
 }) {
   const dominantColor =
-    (await getCachedPalette(getPosterUrl(media.poster_path)))?.[0] ?? "#000";
+    (await getPaletteFromImage(getPosterUrl(media.poster_path)))?.[0] ?? "#000";
   console.log(dominantColor);
   const isMovie = "title" in media;
 
@@ -112,27 +102,7 @@ export async function MediaDisplay({
             <>{genre[0].name}</>
           </div>
           <p className="flex-1">{media.overview}</p>
-          <Card className="bg-card w-fit p-4">
-            <CardContent className="flex items-center justify-center gap-2 p-0">
-              <Button>
-                <HugeiconsIcon icon={Tick02Icon} strokeWidth={2} />
-                Watched
-              </Button>
-              {youtubeUrl && (
-                <Link className="" href={youtubeUrl} target="_blank">
-                  <Button variant={"secondary"}>
-                    <HugeiconsIcon icon={PlayListIcon} strokeWidth={2} />
-                  </Button>
-                </Link>
-              )}
-              <Button variant={"secondary"}>
-                <HugeiconsIcon icon={Bookmark02Icon} strokeWidth={2} />
-              </Button>
-              <Button variant={"secondary"}>
-                <HugeiconsIcon icon={AddSquareIcon} strokeWidth={2} />
-              </Button>
-            </CardContent>
-          </Card>
+          <MediaActions mediaId={media.id} youtubeUrl={youtubeUrl} />
         </div>
         <div className="flex w-1/4 shrink-0 flex-col gap-4">
           <TypographyH4>Where to Watch</TypographyH4>
