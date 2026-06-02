@@ -35,7 +35,7 @@ export async function Reviews({
         <CarouselContent className="p-0.5">
           {reviews.results.map((review) => (
             <CarouselItem key={review.id} className="basis-1/3">
-              <Card className="gap-2">
+              <Card className="flex h-full flex-col gap-2">
                 <CardHeader className="flex flex-row items-center gap-3">
                   <Avatar size="default">
                     <AvatarImage
@@ -61,7 +61,7 @@ export async function Reviews({
                   </div>
                 </CardHeader>
                 <CardContent
-                  className="line-clamp-4"
+                  className="line-clamp-4 flex-1"
                   dangerouslySetInnerHTML={{
                     __html: review.content,
                   }}
