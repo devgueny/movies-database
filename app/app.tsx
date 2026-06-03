@@ -108,11 +108,7 @@ export default function App({ children }: { children: ReactNode }) {
                   isScrolled && "bg-input/80",
                 )}
               >
-                <Button
-                  onClick={() => router.forward()}
-                  size={"icon-sm"}
-                  variant="ghost"
-                >
+                <Button size={"icon-sm"} variant="ghost">
                   <HugeiconsIcon icon={Search01Icon} strokeWidth={2} />
                 </Button>
               </div>

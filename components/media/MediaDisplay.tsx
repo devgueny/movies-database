@@ -102,7 +102,9 @@ export async function MediaDisplay({
             <TypographyH4>·</TypographyH4>
             <>{genre[0].name}</>
           </div>
-          <p className="flex-1">{media.overview}</p>
+          <p className="line-clamp-6 flex-1 overflow-y-auto">
+            {media.overview}
+          </p>
           <MediaActions mediaId={media.id} youtubeUrl={youtubeUrl} />
         </div>
         <div className="flex w-1/4 shrink-0 flex-col gap-4">
