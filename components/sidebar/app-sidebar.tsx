@@ -22,21 +22,16 @@ export function AppSidebar({
   return (
     <Sidebar variant="inset">
       <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <div className="flex items-center gap-3 px-2">
-              <span className="h-6 w-6 rounded-full bg-gray-300"></span>
-              <div className="grid text-left text-sm leading-tight">
-                <span className="truncate font-medium">Movies</span>
-                <span className="truncate text-xs">Track movies and shows</span>
-              </div>
-            </div>
-          </SidebarMenuItem>
-        </SidebarMenu>
+        <div className="flex items-center gap-3 px-2">
+          <span className="h-6 w-6 rounded-full bg-gray-300"></span>
+          <div className="grid text-left text-sm leading-tight">
+            <span className="truncate font-medium">Movies</span>
+            <span className="truncate text-xs">Track movies and shows</span>
+          </div>
+        </div>
       </SidebarHeader>
-      <SidebarContent>
-        <NavMain />
-      </SidebarContent>
+
+      <NavMain />
       <SidebarFooter>{!userLoading && <NavUser user={user} />}</SidebarFooter>
     </Sidebar>
   );

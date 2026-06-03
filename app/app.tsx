@@ -17,6 +17,7 @@ import {
   Search01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState, type UIEvent } from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
@@ -53,7 +54,7 @@ export default function App({ children }: { children: ReactNode }) {
         >
           <header
             className={cn(
-              "sticky top-0 z-10 flex h-16 shrink-0 gap-2 px-10 transition-colors duration-200",
+              "sticky top-0 z-10 flex h-16 shrink-0 gap-2 px-8 transition-colors duration-200",
               isScrolled
                 ? "from-background/70 bg-linear-to-b to-transparent"
                 : "bg-transparent",
@@ -63,7 +64,7 @@ export default function App({ children }: { children: ReactNode }) {
               <div className="flex items-center gap-2">
                 <div
                   className={cn(
-                    "-ml-1 rounded-full p-1 transition-colors duration-300",
+                    "rounded-full p-1 transition-colors duration-300",
                     isScrolled && "bg-input/80",
                   )}
                 >
@@ -117,7 +118,17 @@ export default function App({ children }: { children: ReactNode }) {
               </div>
             </div>
           </header>
-          <div className="p-10 pt-0">{children}</div>
+          <div className="px-10">{children}</div>
+          <hr className="m-10 mt-10 mb-5" />
+          <footer className="mx-10 mb-8 flex justify-between text-sm">
+            <span>Movies</span>
+            <span>
+              Data provided by{" "}
+              <Link href={"https://www.themoviedb.org"} target="_blank">
+                TMDB
+              </Link>
+            </span>
+          </footer>
           <Toaster />
         </SidebarInset>
       </SidebarProvider>
