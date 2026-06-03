@@ -11,6 +11,7 @@ import { TypographyH4 } from "../typography/TypographyH4";
 import { MediaActions } from "./MediaActions";
 import { Reviews } from "./Reviews";
 import { TopCast } from "./TopCast";
+import { WatchProviders } from "./providers/watch-providers";
 
 export async function MediaDisplay({
   media,
@@ -68,7 +69,7 @@ export async function MediaDisplay({
     <div className="flex flex-col gap-6">
       {dominantColor && (
         <div
-          className="pointer-events-none absolute top-0 left-0 z-0 h-3/4 w-full"
+          className="pointer-events-none absolute top-0 left-0 z-0 h-[75vh] w-full"
           style={{
             background: `radial-gradient(ellipse at top left, ${dominantColor}35 0%, transparent 70%)`,
           }}
@@ -118,7 +119,6 @@ export async function MediaDisplay({
         icon={StarsIcon}
         results={similar}
       />
-      {/* <WatchProviders providers={providers} /> */}
     </div>
   );
 }

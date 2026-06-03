@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Figtree } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import App from "./app";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -18,7 +19,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Movies",
-  description: "Track and discover movies",
+  description: "Track and discover movies and TV Shows",
 };
 
 export default function RootLayout({
@@ -37,9 +38,17 @@ export default function RootLayout({
         "font-sans",
         figtree.variable,
       )}
+      suppressHydrationWarning
     >
-      <body className="min-h-full">
-        <App>{children}</App>
+      <body className="h-full">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <App>{children}</App>
+        </ThemeProvider>
       </body>
     </html>
   );
