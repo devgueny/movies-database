@@ -87,8 +87,6 @@ export interface PaginatedResponse<T> {
 
 export type TrendingResponse = PaginatedResponse<Media>;
 
-export type SearchResponse = PaginatedResponse<Media>;
-
 /* ---------------- DETAILS ---------------- */
 
 export interface MovieDetails extends Movie {
@@ -247,6 +245,23 @@ export interface WatchProvidersResponse {
 
   results: Record<string, CountryWatchProviders>;
 }
+
+// Search
+export interface SearchMovie extends Movie {
+  media_type: "movie";
+}
+
+export interface SearchTVShow extends TVShow {
+  media_type: "tv";
+}
+
+export interface SearchPerson extends Person {
+  media_type: "person";
+}
+
+export type SearchResult = SearchMovie | SearchTVShow | SearchPerson;
+
+export type SearchResponse = PaginatedResponse<SearchResult>;
 
 // export interface Media {
 //   id: number;

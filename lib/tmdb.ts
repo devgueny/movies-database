@@ -52,8 +52,10 @@ export async function getTrending() {
   };
 }
 
-export async function searchMulti(query: string) {
-  return tmdbFetch(`/search/multi?query=${encodeURIComponent(query)}`);
+export async function searchMulti(query: string): Promise<SearchResponse> {
+  return tmdbFetch<SearchResponse>(
+    `/search/multi?query=${encodeURIComponent(query)}`,
+  );
 }
 
 // export async function getMediaDetails(type: MediaType, id: string) {
