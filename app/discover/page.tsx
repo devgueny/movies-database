@@ -1,4 +1,5 @@
 import { DiscoverSection } from "@/components/home/DiscoverSection";
+import { Footer } from "@/components/home/footer";
 import { TypographyH1 } from "@/components/typography/TypographyH1";
 import {
   getAnticipatedTV,
@@ -50,6 +51,7 @@ export default async function DiscoverPage() {
           results={anticipatedTV.results}
         />
       </div>
+      <Footer />
     </main>
   );
 }

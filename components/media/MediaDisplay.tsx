@@ -12,6 +12,7 @@ import { MediaActions } from "./MediaActions";
 import { Reviews } from "./Reviews";
 import { TopCast } from "./TopCast";
 import { WatchProviders } from "./providers/watch-providers";
+import { Footer } from "../home/footer";
 
 export async function MediaDisplay({
   media,
@@ -66,61 +67,64 @@ export async function MediaDisplay({
     media.id.toString(),
   );
   return (
-    <div className="flex flex-col gap-6">
-      {dominantColor && (
-        <div
-          className="pointer-events-none absolute top-0 left-0 z-0 h-[75vh] w-full"
-          style={{
-            background: `radial-gradient(ellipse at top left, ${dominantColor}35 0%, transparent 70%)`,
-          }}
-        />
-      )}
-      <div className="flex justify-center gap-2">
-        <div className="w-1/3 max-w-80 shrink-0 rounded-4xl shadow-2xl shadow-black/50">
-          <MediaPoster
-            media={media}
-            priority={true}
-            size="w500"
-            shadow={true}
+    <>
+      <div className="flex flex-col gap-6">
+        {dominantColor && (
+          <div
+            className="pointer-events-none absolute top-0 left-0 z-0 h-[75vh] w-full"
+            style={{
+              background: `radial-gradient(ellipse at top left, ${dominantColor}35 0%, transparent 70%)`,
+            }}
           />
-        </div>
-        <div className="flex flex-col gap-2 px-4">
-          <TypographyH1 className="text-5xl">{title}</TypographyH1>
-          {isMovie && directors.length > 0 && (
-            <p>Directed by {directors.map((d) => d.name).join(", ")}</p>
-          )}
-
-          {!isMovie && creators.length > 0 && (
-            <p>Created by {creators.map((c) => c.name).join(", ")}</p>
-          )}
-          <div className="flex items-center gap-1.5">
-            {runtime}
-            <TypographyH4>·</TypographyH4>
-            <>{year}</>
-            <TypographyH4>·</TypographyH4>
-            <>{contentRating}</>
-            <TypographyH4>·</TypographyH4>
-            <>{genre[0].name}</>
+        )}
+        <div className="flex justify-center gap-2">
+          <div className="w-1/3 max-w-80 shrink-0 rounded-4xl shadow-2xl shadow-black/50">
+            <MediaPoster
+              media={media}
+              priority={true}
+              size="w500"
+              shadow={true}
+            />
           </div>
-          <p className="line-clamp-6 flex-1 overflow-y-auto">
-            {media.overview}
-          </p>
-          <MediaActions mediaId={media.id} youtubeUrl={youtubeUrl} />
+          <div className="flex flex-col gap-2 px-4">
+            <TypographyH1 className="text-5xl">{title}</TypographyH1>
+            {isMovie && directors.length > 0 && (
+              <p>Directed by {directors.map((d) => d.name).join(", ")}</p>
+            )}
+
+            {!isMovie && creators.length > 0 && (
+              <p>Created by {creators.map((c) => c.name).join(", ")}</p>
+            )}
+            <div className="flex items-center gap-1.5">
+              {runtime}
+              <TypographyH4>·</TypographyH4>
+              <>{year}</>
+              <TypographyH4>·</TypographyH4>
+              <>{contentRating}</>
+              <TypographyH4>·</TypographyH4>
+              <>{genre[0].name}</>
+            </div>
+            <p className="line-clamp-6 flex-1 overflow-y-auto">
+              {media.overview}
+            </p>
+            <MediaActions mediaId={media.id} youtubeUrl={youtubeUrl} />
+          </div>
+          <div className="flex w-1/4 shrink-0 flex-col gap-4">
+            <TypographyH4>Where to Watch</TypographyH4>
+            <div className="bg-accent h-full w-full rounded-3xl"></div>
+          </div>
         </div>
-        <div className="flex w-1/4 shrink-0 flex-col gap-4">
-          <TypographyH4>Where to Watch</TypographyH4>
-          <div className="bg-accent h-full w-full rounded-3xl"></div>
-        </div>
+        <TopCast media={media} />
+
+        <Reviews isMovie={isMovie} mediaId={media.id.toString()} />
+
+        <DiscoverSection
+          title={`Similar ${isMovie ? "Movies" : "Shows"}`}
+          icon={StarsIcon}
+          results={similar}
+        />
       </div>
-      <TopCast media={media} />
-
-      <Reviews isMovie={isMovie} mediaId={media.id.toString()} />
-
-      <DiscoverSection
-        title={`Similar ${isMovie ? "Movies" : "Shows"}`}
-        icon={StarsIcon}
-        results={similar}
-      />
-    </div>
+      <Footer />
+    </>
   );
 }

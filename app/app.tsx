@@ -1,5 +1,6 @@
 "use client";
 
+import { Footer } from "@/components/home/footer";
 import { RightSidebar } from "@/components/right-sidebar/right-sidebar";
 import { AppSidebar } from "@/components/sidebar/app-sidebar";
 import { Button } from "@/components/ui/button";
@@ -118,16 +119,6 @@ export default function App({ children }: { children: ReactNode }) {
               </div>
             </header>
             <div className="px-10">{children}</div>
-            <hr className="m-10 mt-10 mb-5" />
-            <footer className="mx-10 mb-8 flex justify-between text-sm">
-              <span>Movies</span>
-              <span>
-                Data provided by{" "}
-                <Link href={"https://www.themoviedb.org"} target="_blank">
-                  TMDB
-                </Link>
-              </span>
-            </footer>
             <Toaster />
           </SidebarInset>
           <RightSidebar />
