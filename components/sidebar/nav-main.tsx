@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 import {
   SidebarContent,
   SidebarGroup,
@@ -8,7 +10,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "../ui/sidebar";
-import Link from "next/link";
+
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Home02Icon,
@@ -17,40 +19,54 @@ import {
 } from "@hugeicons/core-free-icons";
 
 export function NavMain() {
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  const items = [
+    {
+      href: "/",
+      label: "Home",
+      icon: Home02Icon,
+    },
+    {
+      href: "/discover",
+      label: "Discover",
+      icon: StarsIcon,
+    },
+    {
+      href: "/search",
+      label: "Search",
+      icon: Search01Icon,
+    },
+  ];
+
   return (
     <SidebarContent>
       <SidebarGroup className="mt-4">
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="bg-primary text-primary-foreground"
-            >
-              <Link href={"/"}>
-                <HugeiconsIcon icon={Home02Icon} />
-                Home
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          {items.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
 
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild className="">
-              <Link href={"/discover"}>
-                <HugeiconsIcon icon={StarsIcon} />
-                Discover
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild className="">
-              <Link href={"/search"}>
-                <HugeiconsIcon icon={Search01Icon} />
-                Search
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+            return (
+              <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton
+                  asChild
+                  className={
+                    active
+                      ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground transition-colors duration-200 ease-linear"
+                      : ""
+                  }
+                >
+                  <Link href={item.href}>
+                    <HugeiconsIcon icon={item.icon} />
+                    {item.label}
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            );
+          })}
         </SidebarMenu>
       </SidebarGroup>
     </SidebarContent>
