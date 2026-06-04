@@ -35,7 +35,7 @@ export default function Login() {
   }, [currentUser, router, user]);
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center">
+    <div className="flex h-[80vh] w-full flex-col items-center justify-center">
       <Card className="w-full max-w-sm">
         <div className="mx-auto">
           <div className="h-5 w-10"></div>

@@ -53,7 +53,7 @@ export default function App({ children }: { children: ReactNode }) {
         <RightSidebarOpenProvider>
           <AppSidebar user={user} userLoading={userLoading} />
           <SidebarInset
-            className="relative overflow-scroll pt-0"
+            className="relative h-full overflow-scroll pt-0"
             onScroll={handleElementScroll}
           >
             <header

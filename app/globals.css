@@ -128,3 +128,17 @@
     @apply font-sans;
   }
 }
+
+@keyframes jiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-4px);
+  }
+}
+
+@theme {
+  --animate-jiggle: jiggle 0.5s ease-in-out infinite;
+}
