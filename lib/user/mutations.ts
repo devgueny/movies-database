@@ -1,39 +1,38 @@
 import {
+  collection,
+  deleteDoc,
   doc,
+  serverTimestamp,
   setDoc,
   updateDoc,
-  deleteDoc,
-  serverTimestamp,
-  collection,
 } from "firebase/firestore";
 import { db } from "../firebase";
-import { AddMediaInput } from "@/types/user";
 
 // Helpers to keep paths consistent
-const moviesRef = (uid: string) => collection(db, "users", uid, "movies");
+const mediaListsRef = (listId: string) =>
+  collection(db, "mediaLists", listId, "media");
 
-const movieRef = (uid: string, movieId: string) =>
-  doc(db, "users", uid, "movies", movieId);
+const mediaRef = (uid: string, mediaId: string) =>
+  doc(db, "users", uid, "media", mediaId);
 
-export async function addMovieToList(uid: string, movie: AddMediaInput) {
-  // Using tmdbId as the doc ID prevents duplicate entries
-  await setDoc(doc(moviesRef(uid), movie.id), {
-    ...movie,
+export async function addMediaToList(
+  listId: string,
+  mediaId: string,
+  uid: string,
+) {
+  await setDoc(doc(mediaListsRef(listId), mediaId), {
     addedAt: serverTimestamp(),
-    watched: false,
-    watchedAt: null,
-    rating: null,
-    ratedAt: null,
+    addedBy: uid,
   });
 }
 
 export async function toggleWatched(
   uid: string,
-  movieId: string,
+  mediaId: string,
   watched: boolean,
 ) {
   await setDoc(
-    movieRef(uid, movieId),
+    mediaRef(uid, mediaId),
     {
       watched,
       watchedAt: watched ? serverTimestamp() : null,
@@ -43,12 +42,12 @@ export async function toggleWatched(
 }
 
 export async function rateMovie(uid: string, movieId: string, rating: number) {
-  await updateDoc(movieRef(uid, movieId), {
+  await updateDoc(mediaRef(uid, movieId), {
     rating,
     ratedAt: serverTimestamp(),
   });
 }
 
 export async function removeMovie(uid: string, movieId: string) {
-  await deleteDoc(movieRef(uid, movieId));
+  await deleteDoc(mediaRef(uid, movieId));
 }

@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { useMovieActions } from "@/hooks/useMediaActions";
-import { useUserMovie } from "@/hooks/useUserMedia";
+import { useUserMedia } from "@/hooks/useUserMedia";
 import {
   AddSquareIcon,
   Bookmark02Icon,
@@ -11,9 +11,9 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
-import { Card, CardContent } from "../ui/card";
 import { useEffect } from "react";
 import { toast } from "sonner";
+import { Card, CardContent } from "../ui/card";
 
 type Props = {
   mediaId: number;
@@ -22,7 +22,7 @@ type Props = {
 
 export function MediaActions({ mediaId, youtubeUrl }: Props) {
   const actions = useMovieActions();
-  const { movie, userMediaLoading, userMediaError } = useUserMovie(
+  const { media, userMediaLoading, userMediaError } = useUserMedia(
     mediaId.toString(),
   );
 
@@ -32,18 +32,24 @@ export function MediaActions({ mediaId, youtubeUrl }: Props) {
     }
   }, [userMediaError]);
 
+  useEffect(() => {
+    if (actions.error) {
+      toast.error(actions.error.message);
+    }
+  }, [actions.error]);
+
   return (
     <Card className="bg-card w-fit p-4">
       <CardContent className="flex items-center justify-center gap-2 p-0">
         <Button
           onClick={() => {
             if (!userMediaLoading) {
-              actions.markWatched(mediaId.toString(), !movie?.watched);
+              actions.markWatched(mediaId.toString(), !media?.watched);
             }
           }}
         >
           <HugeiconsIcon icon={Tick02Icon} strokeWidth={2} />
-          {movie?.watched ? "Watched" : "Mark watched"}
+          {media?.watched ? "Watched" : "Mark watched"}
         </Button>
         {youtubeUrl && (
           <Link className="" href={youtubeUrl} target="_blank">
@@ -55,7 +61,17 @@ export function MediaActions({ mediaId, youtubeUrl }: Props) {
         <Button variant={"secondary"}>
           <HugeiconsIcon icon={Bookmark02Icon} strokeWidth={2} />
         </Button>
-        <Button variant={"secondary"}>
+        <Button
+          variant={"secondary"}
+          onClick={() => {
+            if (!userMediaLoading) {
+              actions.addMediaToList(
+                "xiBiggcMsWhAVykmhsXu",
+                mediaId.toString(),
+              );
+            }
+          }}
+        >
           <HugeiconsIcon icon={AddSquareIcon} strokeWidth={2} />
         </Button>
       </CardContent>

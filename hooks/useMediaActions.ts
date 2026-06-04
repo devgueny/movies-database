@@ -2,13 +2,12 @@
 
 import { auth } from "@/lib/firebase";
 import {
-  addMovieToList,
+  addMediaToList,
   rateMovie,
   removeMovie,
   toggleWatched,
 } from "@/lib/user/mutations";
-import { AddMediaInput } from "@/types/user";
-import { useState, useCallback } from "react";
+import { useCallback, useState } from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 
 export function useMovieActions() {
@@ -36,12 +35,12 @@ export function useMovieActions() {
   return {
     loading,
     error,
-    addMovie: (movie: AddMediaInput) =>
-      run((uid) => addMovieToList(uid, movie)),
-    markWatched: (movieId: string, watched: boolean) =>
-      run((uid) => toggleWatched(uid, movieId, watched)),
-    rateMovie: (movieId: string, rating: number) =>
-      run((uid) => rateMovie(uid, movieId, rating)),
-    removeMovie: (movieId: string) => run((uid) => removeMovie(uid, movieId)),
+    addMediaToList: (listId: string, mediaId: string) =>
+      run((uid) => addMediaToList(listId, mediaId, uid)),
+    markWatched: (mediaId: string, watched: boolean) =>
+      run((uid) => toggleWatched(uid, mediaId, watched)),
+    rateMedia: (mediaId: string, rating: number) =>
+      run((uid) => rateMovie(uid, mediaId, rating)),
+    removeMedia: (mediaId: string) => run((uid) => removeMovie(uid, mediaId)),
   };
 }

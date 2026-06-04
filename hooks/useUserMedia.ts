@@ -27,18 +27,18 @@ export function useUserMovies() {
   };
 }
 
-export function useUserMovie(movieId: string) {
+export function useUserMedia(mediaId: string) {
   const [user, authLoading] = useAuthState(auth);
-  const ref = user ? doc(db, "users", user.uid, "movies", movieId) : null;
-  const [snapshot, movieLoading, userMediaError] = useDocument(ref);
+  const ref = user ? doc(db, "users", user.uid, "media", mediaId) : null;
+  const [snapshot, mediaLoading, userMediaError] = useDocument(ref);
 
-  const movie = snapshot?.exists()
+  const media = snapshot?.exists()
     ? ({ id: snapshot.id, ...snapshot.data() } as UserMedia)
     : null;
 
   return {
-    movie,
-    userMediaLoading: authLoading || movieLoading,
+    media,
+    userMediaLoading: authLoading || mediaLoading,
     userMediaError,
     user,
   };
