@@ -14,6 +14,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { Card, CardContent } from "../ui/card";
+import { useRightSidebarOpen } from "@/context/right-sidebar-open-context";
 
 type Props = {
   mediaId: number;
@@ -25,6 +26,7 @@ export function MediaActions({ mediaId, youtubeUrl }: Props) {
   const { media, userMediaLoading, userMediaError } = useUserMedia(
     mediaId.toString(),
   );
+  const { setRightSidebarOpen } = useRightSidebarOpen();
 
   useEffect(() => {
     if (userMediaError) {
@@ -65,6 +67,7 @@ export function MediaActions({ mediaId, youtubeUrl }: Props) {
           variant={"secondary"}
           onClick={() => {
             if (!userMediaLoading) {
+              setRightSidebarOpen(true);
               actions.addMediaToList(
                 "xiBiggcMsWhAVykmhsXu",
                 mediaId.toString(),
