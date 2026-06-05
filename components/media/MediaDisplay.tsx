@@ -8,7 +8,7 @@ import {
 import { getPosterUrl } from "@/lib/tmdb-images";
 import { formatMinutes, getContentRating } from "@/lib/utils";
 import { MovieDetails, TVDetails } from "@/types/tmdb";
-import { StarsIcon } from "@hugeicons/core-free-icons";
+import { ImageNotFound01Icon, StarsIcon } from "@hugeicons/core-free-icons";
 import { DiscoverSection } from "../home/DiscoverSection";
 import MediaPoster from "../MediaPoster";
 import { TypographyH1 } from "../typography/TypographyH1";
@@ -19,14 +19,17 @@ import { TopCast } from "./TopCast";
 import { WatchProviders } from "./providers/watch-providers";
 import { Footer } from "../home/footer";
 import { RatingIcons } from "./rating-icons/rating-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 
 export async function MediaDisplay({
   media,
 }: {
   media: MovieDetailsWithRatings | TVDetailsWithRatings;
 }) {
-  const dominantColor =
-    (await getPaletteFromImage(getPosterUrl(media.poster_path)))?.[0] ?? "#000";
+  const dominantColor = media.poster_path
+    ? ((await getPaletteFromImage(getPosterUrl(media.poster_path)))?.[0] ??
+      "#000")
+    : "#000";
   console.log(dominantColor);
   const isMovie = "title" in media;
 
@@ -87,12 +90,19 @@ export async function MediaDisplay({
         )}
         <div className="flex justify-center gap-2">
           <div className="w-1/3 max-w-80 shrink-0 rounded-4xl shadow-2xl shadow-black/50">
-            <MediaPoster
-              media={media}
-              priority={true}
-              size="w500"
-              shadow={true}
-            />
+            {media.poster_path ? (
+              <MediaPoster
+                media={media}
+                priority={true}
+                size="w500"
+                shadow={true}
+              />
+            ) : (
+              <div className="bg-input flex h-full flex-col items-center justify-center gap-4 rounded-4xl p-2">
+                <HugeiconsIcon icon={ImageNotFound01Icon} />
+                {title}
+              </div>
+            )}
           </div>
           <div className="flex flex-col gap-2 px-4">
             <TypographyH1 className="text-5xl">{title}</TypographyH1>

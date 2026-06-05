@@ -1,7 +1,11 @@
 import Link from "next/link";
 
 import { DisplayMedia, Media, MediaType } from "@/types/tmdb";
-import { FilmRoll02Icon, Tv01Icon } from "@hugeicons/core-free-icons";
+import {
+  FilmRoll02Icon,
+  ImageNotFound01Icon,
+  Tv01Icon,
+} from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import MediaPoster from "./MediaPoster";
 import { TypographySmall } from "./typography/TypographySmall";
@@ -15,6 +19,8 @@ export default function MediaCard({ media, priority = false }: Props) {
   const isMovie = "title" in media;
   const mediaTypePath = isMovie ? "movies" : "shows";
 
+  const title = isMovie ? media.title : media.name;
+
   const year = isMovie
     ? media.release_date?.slice(0, 4)
     : media.first_air_date?.slice(0, 4);
@@ -24,7 +30,14 @@ export default function MediaCard({ media, priority = false }: Props) {
         href={`/${mediaTypePath}/${media.id}`}
         className="h-full w-full flex-1"
       >
-        <MediaPoster media={media} priority={priority} />
+        {media.poster_path ? (
+          <MediaPoster media={media} priority={priority} />
+        ) : (
+          <div className="bg-input flex h-full flex-col items-center justify-center gap-4 rounded-4xl p-2">
+            <HugeiconsIcon icon={ImageNotFound01Icon} />
+            {title}
+          </div>
+        )}
       </Link>
       <div className="flex items-center justify-center gap-1">
         {isMovie ? (
