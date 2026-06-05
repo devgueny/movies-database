@@ -11,6 +11,7 @@ import {
   TVShow,
   WatchProvidersResponse,
 } from "@/types/tmdb";
+import { getOmdbRatings } from "./omdb";
 
 const BASE_URL = "https://api.themoviedb.org/3";
 
@@ -64,20 +65,55 @@ export async function searchMulti(query: string): Promise<SearchResponse> {
 //   );
 // }
 
+export interface MediaRatings {
+  imdbRating?: string;
+  imdbVotes?: string;
+  rottenTomatoes?: string | null;
+  metacritic?: string | null;
+}
+
+export type MovieDetailsWithRatings = MovieDetails & {
+  ratings: MediaRatings | null;
+};
+
+export type TVDetailsWithRatings = TVDetails & {
+  ratings: MediaRatings | null;
+};
+
 export async function getMediaDetails(
   type: "movie",
   id: string,
-): Promise<MovieDetails>;
+): Promise<MovieDetailsWithRatings>;
 
 export async function getMediaDetails(
   type: "tv",
   id: string,
-): Promise<TVDetails>;
+): Promise<TVDetailsWithRatings>;
 
-export async function getMediaDetails(type: MediaType, id: string) {
-  return tmdbFetch(
+export async function getMediaDetails(type: "movie" | "tv", id: string) {
+  const detailsPromise = tmdbFetch<MovieDetails | TVDetails>(
     `/${type}/${id}?append_to_response=videos,credits,release_dates,content_ratings`,
   );
+
+  const externalIdsPromise = tmdbFetch<{
+    imdb_id?: string;
+  }>(`/${type}/${id}/external_ids`);
+
+  const [details, externalIds] = await Promise.all([
+    detailsPromise,
+    externalIdsPromise,
+  ]);
+
+  let ratings = null;
+
+  if (externalIds.imdb_id) {
+    ratings = await getOmdbRatings(externalIds.imdb_id);
+  }
+
+  return {
+    ...details,
+    ratings,
+  } as MovieDetailsWithRatings | TVDetailsWithRatings;
 }
 
 export async function getPopularMovies() {

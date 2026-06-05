@@ -70,7 +70,7 @@ function CastCard({ person }: { person: CastMember }) {
               sizes="(max-width: 768px) 33vw, 15vw"
             />
           ) : (
-            <div className="flex h-full items-center justify-center">
+            <div className="bg-input flex h-full items-center justify-center">
               <HugeiconsIcon icon={ImageNotFound01Icon} />
             </div>
           )}

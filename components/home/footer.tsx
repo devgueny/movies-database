@@ -10,6 +10,10 @@ export function Footer() {
           Data provided by{" "}
           <Link href={"https://www.themoviedb.org"} target="_blank">
             TMDB
+          </Link>{" "}
+          and{" "}
+          <Link href={"https://www.omdbapi.com/"} target="_blank">
+            OMDb API
           </Link>
         </span>
       </footer>

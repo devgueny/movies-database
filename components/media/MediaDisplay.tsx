@@ -1,5 +1,10 @@
 import { getPaletteFromImage } from "@/lib/color-utils";
-import { getSimilar, getWatchProviders } from "@/lib/tmdb";
+import {
+  getSimilar,
+  getWatchProviders,
+  MovieDetailsWithRatings,
+  TVDetailsWithRatings,
+} from "@/lib/tmdb";
 import { getPosterUrl } from "@/lib/tmdb-images";
 import { formatMinutes, getContentRating } from "@/lib/utils";
 import { MovieDetails, TVDetails } from "@/types/tmdb";
@@ -13,11 +18,12 @@ import { Reviews } from "./Reviews";
 import { TopCast } from "./TopCast";
 import { WatchProviders } from "./providers/watch-providers";
 import { Footer } from "../home/footer";
+import { RatingIcons } from "./rating-icons/rating-icons";
 
 export async function MediaDisplay({
   media,
 }: {
-  media: MovieDetails | TVDetails;
+  media: MovieDetailsWithRatings | TVDetailsWithRatings;
 }) {
   const dominantColor =
     (await getPaletteFromImage(getPosterUrl(media.poster_path)))?.[0] ?? "#000";
@@ -62,6 +68,8 @@ export async function MediaDisplay({
     media.id.toString(),
   );
 
+  console.log(media);
+
   const providers = await getWatchProviders(
     isMovie ? "movie" : "tv",
     media.id.toString(),
@@ -104,6 +112,37 @@ export async function MediaDisplay({
               <TypographyH4>·</TypographyH4>
               <>{genre[0].name}</>
             </div>
+            {media.ratings && (
+              <div className="flex gap-3">
+                {media.vote_average && (
+                  <div className="flex items-center gap-1.5">
+                    <RatingIcons.TMDB className="h-4 w-8" />
+                    <span>{media.vote_average.toFixed(1)}/10</span>
+                  </div>
+                )}
+                {media.ratings.imdbRating &&
+                  media.ratings.imdbRating != "N/A" && (
+                    <div className="flex items-center gap-1.5">
+                      <RatingIcons.Imdb className="h-4 w-8" />
+                      <span>{media.ratings.imdbRating}/10</span>
+                    </div>
+                  )}
+
+                {media.ratings.rottenTomatoes && (
+                  <div className="flex items-center gap-1.5">
+                    <RatingIcons.RottenTomatoes className="h-4 w-4" />
+                    <span>{media.ratings.rottenTomatoes}</span>
+                  </div>
+                )}
+
+                {media.ratings.metacritic && (
+                  <div className="flex items-center gap-1.5">
+                    <RatingIcons.Metacritic className="h-[1.1rem] w-[1.1rem]" />
+                    <span>{media.ratings.metacritic}</span>
+                  </div>
+                )}
+              </div>
+            )}
             <p className="line-clamp-6 flex-1 overflow-y-auto">
               {media.overview}
             </p>
