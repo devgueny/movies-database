@@ -114,11 +114,12 @@ export function NavUser({ user }: { user: User | null | undefined }) {
               </DropdownMenuContent>
             </>
           ) : (
-            <Link href={"/login"}>
-              <SidebarMenuButton
-                size="lg"
-                className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-              >
+            <SidebarMenuButton
+              asChild
+              size="lg"
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+            >
+              <Link href={"/login"}>
                 <Avatar className="h-8 w-8">
                   <AvatarFallback>
                     <HugeiconsIcon icon={UserCircleIcon} />
@@ -133,8 +134,8 @@ export function NavUser({ user }: { user: User | null | undefined }) {
                     className="ml-auto size-4"
                   />
                 )}
-              </SidebarMenuButton>
-            </Link>
+              </Link>
+            </SidebarMenuButton>
           )}
         </DropdownMenu>
       </SidebarMenuItem>

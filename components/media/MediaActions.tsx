@@ -54,11 +54,11 @@ export function MediaActions({ mediaId, youtubeUrl }: Props) {
           {media?.watched ? "Watched" : "Mark watched"}
         </Button>
         {youtubeUrl && (
-          <Link className="" href={youtubeUrl} target="_blank">
-            <Button variant={"secondary"}>
+          <Button variant={"secondary"} asChild>
+            <Link className="" href={youtubeUrl} target="_blank">
               <HugeiconsIcon icon={PlayListIcon} strokeWidth={2} />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         )}
         <Button variant={"secondary"}>
           <HugeiconsIcon icon={Bookmark02Icon} strokeWidth={2} />

@@ -1,6 +1,5 @@
 "use client";
 
-import { Footer } from "@/components/home/footer";
 import { RightSidebar } from "@/components/right-sidebar/right-sidebar";
 import { AppSidebar } from "@/components/sidebar/app-sidebar";
 import { Button } from "@/components/ui/button";
@@ -20,8 +19,7 @@ import {
   Search01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState, type UIEvent } from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { toast } from "sonner";
@@ -29,8 +27,15 @@ import { toast } from "sonner";
 export default function App({ children }: { children: ReactNode }) {
   const [user, userLoading, userError] = useAuthState(auth);
   const router = useRouter();
+  const pathname = usePathname();
+
+  const isHomePage = pathname === "/";
+  const isLoginPage = pathname === "/login";
 
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const fixedHeader = isHomePage || isLoginPage;
+  const buttonBackground = isScrolled;
 
   const handleElementScroll = (e: UIEvent<HTMLDivElement>) => {
     const scrollTop = e.currentTarget.scrollTop;
@@ -58,10 +63,13 @@ export default function App({ children }: { children: ReactNode }) {
           >
             <header
               className={cn(
-                "sticky top-0 z-10 flex h-16 shrink-0 gap-2 px-8 transition-colors duration-200",
-                isScrolled
-                  ? "from-background/70 bg-linear-to-b to-transparent"
-                  : "bg-transparent",
+                cn(
+                  "top-0 z-10 flex h-16 shrink-0 gap-2 transition-colors duration-200",
+                  isScrolled
+                    ? "from-background/70 bg-linear-to-b to-transparent"
+                    : "bg-transparent",
+                ),
+                fixedHeader ? "absolute w-full px-4" : "sticky px-8",
               )}
             >
               <div className="flex w-full items-center justify-between gap-2 px-0">
@@ -69,21 +77,25 @@ export default function App({ children }: { children: ReactNode }) {
                   <div
                     className={cn(
                       "rounded-full p-1 transition-colors duration-300",
-                      isScrolled && "bg-input/80",
+                      buttonBackground && "bg-input/80",
                     )}
                   >
-                    <SidebarTrigger size={"icon-sm"} />
+                    <SidebarTrigger
+                      size={"icon-sm"}
+                      className={isHomePage ? "text-white" : ""}
+                    />
                   </div>
                   <div
                     className={cn(
                       "rounded-full p-1 transition-colors duration-300",
-                      isScrolled && "bg-input/80",
+                      buttonBackground && "bg-input/80",
                     )}
                   >
                     <Button
                       onClick={() => router.back()}
                       size={"icon-sm"}
                       variant="ghost"
+                      className={isHomePage ? "text-white" : ""}
                     >
                       <HugeiconsIcon icon={ArrowLeftIcon} strokeWidth={2} />
                     </Button>
@@ -91,6 +103,7 @@ export default function App({ children }: { children: ReactNode }) {
                       onClick={() => router.forward()}
                       size={"icon-sm"}
                       variant="ghost"
+                      className={isHomePage ? "text-white" : ""}
                     >
                       <HugeiconsIcon icon={ArrowRightIcon} strokeWidth={2} />
                     </Button>
@@ -109,16 +122,20 @@ export default function App({ children }: { children: ReactNode }) {
                 <div
                   className={cn(
                     "rounded-full p-1 transition-colors duration-300",
-                    isScrolled && "bg-input/80",
+                    buttonBackground && "bg-input/80",
                   )}
                 >
-                  <Button size={"icon-sm"} variant="ghost">
+                  <Button
+                    size={"icon-sm"}
+                    variant="ghost"
+                    className={isHomePage ? "text-white" : ""}
+                  >
                     <HugeiconsIcon icon={Search01Icon} strokeWidth={2} />
                   </Button>
                 </div>
               </div>
             </header>
-            <div className="px-10">{children}</div>
+            <div className={isHomePage ? "" : "px-10"}>{children}</div>
             <Toaster />
           </SidebarInset>
           <RightSidebar />
