@@ -10,6 +10,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import MediaPoster from "./MediaPoster";
 import { TypographyH4 } from "./typography/TypographyH4";
 import { TypographySmall } from "./typography/TypographySmall";
+import { AspectRatio } from "./ui/aspect-ratio";
 
 interface Props {
   media: DisplayMedia;
@@ -40,10 +41,13 @@ export default function MediaCardSearch({ media, priority = false }: Props) {
           (media.media_type === "tv" && media.poster_path) ? (
             <MediaPoster media={media} priority={priority} />
           ) : (
-            <div className="bg-input flex h-full flex-col items-center justify-center gap-4 rounded-4xl p-2">
+            <AspectRatio
+              ratio={2 / 3}
+              className="bg-input flex h-full flex-col items-center justify-center gap-4 rounded-4xl p-2 text-center"
+            >
               <HugeiconsIcon icon={ImageNotFound01Icon} />
               {title}
-            </div>
+            </AspectRatio>
           )}
         </div>
         <div className="flex h-full w-2/3 flex-col justify-between gap-2">
