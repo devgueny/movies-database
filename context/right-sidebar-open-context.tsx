@@ -5,6 +5,8 @@ import { createContext, useContext, useState, ReactNode } from "react";
 interface RightSidebarOpenContextType {
   rightSidebarOpen: boolean;
   setRightSidebarOpen: (open: boolean) => void;
+  content: React.ReactNode;
+  setContent: (content: React.ReactNode) => void;
 }
 
 const RightSidebarOpenContext = createContext<
@@ -17,10 +19,11 @@ export function RightSidebarOpenProvider({
   children: ReactNode;
 }) {
   const [rightSidebarOpen, setRightSidebarOpen] = useState(false);
+  const [content, setContent] = useState<React.ReactNode>(null);
 
   return (
     <RightSidebarOpenContext.Provider
-      value={{ rightSidebarOpen, setRightSidebarOpen }}
+      value={{ rightSidebarOpen, setRightSidebarOpen, content, setContent }}
     >
       {children}
     </RightSidebarOpenContext.Provider>

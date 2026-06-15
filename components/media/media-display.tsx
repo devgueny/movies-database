@@ -13,13 +13,13 @@ import { DiscoverSection } from "../home/DiscoverSection";
 import MediaPoster from "../MediaPoster";
 import { TypographyH1 } from "../typography/TypographyH1";
 import { TypographyH4 } from "../typography/TypographyH4";
-import { MediaActions } from "./MediaActions";
-import { Reviews } from "./Reviews";
-import { TopCast } from "./TopCast";
+import { MediaActions } from "./media-actions";
+import { TopCast } from "./top-cast";
 import { WatchProviders } from "./providers/watch-providers";
 import { Footer } from "../home/footer";
 import { RatingIcons } from "./rating-icons/rating-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { Reviews } from "./reviews";
 
 export async function MediaDisplay({
   media,

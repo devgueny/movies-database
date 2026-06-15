@@ -1,4 +1,4 @@
-import { MediaDisplay } from "@/components/media/MediaDisplay";
+import { MediaDisplay } from "@/components/media/media-display";
 import MoviePoster from "@/components/MediaPoster";
 import { TypographyH1 } from "@/components/typography/TypographyH1";
 import { getMediaDetails } from "@/lib/tmdb";

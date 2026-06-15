@@ -5,6 +5,17 @@ export interface Genre {
   name: string;
 }
 
+/* ---------------- HYDRATED UI TYPES ---------------- */
+
+/**
+ * Optional UI-enhanced genre names (derived from genre_ids)
+ */
+export interface GenreNames {
+  genre_names?: string[];
+}
+
+/* ---------------- BASE MEDIA ---------------- */
+
 export interface BaseMedia {
   id: number;
 
@@ -37,7 +48,11 @@ export interface Movie extends BaseMedia {
   release_date: string | null;
 
   video: boolean;
+
+  genre_ids?: number[]; // keep raw TMDB field
 }
+
+export type MovieWithGenres = Movie & GenreNames;
 
 /* ---------------- TV ---------------- */
 
@@ -51,7 +66,11 @@ export interface TVShow extends BaseMedia {
   first_air_date: string | null;
 
   origin_country: string[];
+
+  genre_ids?: number[]; // keep raw TMDB field
 }
+
+export type TVShowWithGenres = TVShow & GenreNames;
 
 /* ---------------- PEOPLE ---------------- */
 
@@ -69,9 +88,19 @@ export interface Person {
   known_for: (Movie | TVShow)[];
 }
 
-/* ---------------- UNION ---------------- */
+/* ---------------- UNIONS ---------------- */
 
 export type Media = Movie | TVShow | Person;
+
+export type DisplayMedia = Movie | TVShow | Person;
+
+/**
+ * UI-friendly media (recommended for components)
+ */
+export type DisplayMediaWithGenres =
+  | MovieWithGenres
+  | TVShowWithGenres
+  | Person;
 
 /* ---------------- RESPONSES ---------------- */
 
@@ -131,6 +160,8 @@ export interface TVDetails extends TVShow {
   content_ratings?: ContentRatingsResponse;
 }
 
+/* ---------------- VIDEOS ---------------- */
+
 export interface Video {
   id: string;
   key: string;
@@ -144,6 +175,8 @@ export interface Video {
 export interface VideosResponse {
   results: Video[];
 }
+
+/* ---------------- CREDITS ---------------- */
 
 export interface CastMember {
   id: number;
@@ -166,6 +199,8 @@ export interface Credits {
   crew: CrewMember[];
 }
 
+/* ---------------- RELEASE DATES ---------------- */
+
 export interface ReleaseDateEntry {
   certification: string;
   iso_639_1: string;
@@ -183,6 +218,8 @@ export interface ReleaseDatesResponse {
   results: ReleaseDatesResult[];
 }
 
+/* ---------------- CONTENT RATINGS ---------------- */
+
 export interface ContentRating {
   iso_3166_1: string;
   rating: string;
@@ -192,15 +229,16 @@ export interface ContentRatingsResponse {
   results: ContentRating[];
 }
 
+/* ---------------- CREW ---------------- */
+
 export interface Creator {
   id: number;
   name: string;
   profile_path: string | null;
 }
 
-export type DisplayMedia = Movie | TVShow;
+/* ---------------- REVIEWS ---------------- */
 
-// Review
 export interface ReviewAuthorDetails {
   name: string;
   username: string;
@@ -218,7 +256,8 @@ export interface Review {
   url: string;
 }
 
-// Watch Providers
+/* ---------------- WATCH PROVIDERS ---------------- */
+
 export interface WatchProvider {
   provider_id: number;
   provider_name: string;
@@ -246,7 +285,8 @@ export interface WatchProvidersResponse {
   results: Record<string, CountryWatchProviders>;
 }
 
-// Search
+/* ---------------- SEARCH ---------------- */
+
 export interface SearchMovie extends Movie {
   media_type: "movie";
 }
@@ -259,40 +299,14 @@ export interface SearchPerson extends Person {
   media_type: "person";
 }
 
-export type SearchResult = SearchMovie | SearchTVShow | SearchPerson;
+export type SearchResult =
+  | (SearchMovie & GenreNames)
+  | (SearchTVShow & GenreNames)
+  | SearchPerson;
 
 export type SearchResponse = PaginatedResponse<SearchResult>;
 
-// export interface Media {
-//   id: number;
-//   title: string;
-//   original_title: string;
-//   media_type: "movie" | "tv" | "person";
-//   overview: string;
-//   poster_path: string | null;
-//   backdrop_path: string | null;
-//   vote_average: number;
-//   release_date: string | null;
-//   first_air_date: string | null;
-//   popularity: number;
-// }
+/* ---------------- LEGACY COMMENTED OUT ---------------- */
 
-// export interface TrendingMoviesResponse {
-//   page: number;
-//   results: Media[];
-// }
-
-// export interface SearchMoviesResponse {
-//   page: number;
-//   results: Media[];
-// }
-
-// export interface MediaDetails extends Media {
-//   runtime: number;
-//   genres: {
-//     id: number;
-//     name: string;
-//   }[];
-// }
-
-// export type MediaType = "movie" | "tv";
+// kept intentionally for reference
+// export interface Media { ... }

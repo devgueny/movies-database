@@ -1,0 +1,67 @@
+import { useState, useEffect } from "react";
+import { SearchCard } from "@/components/search/search-card";
+import { TypographyH4 } from "@/components/typography/TypographyH4";
+import { Input } from "@/components/ui/input";
+import { getTrending, searchMulti } from "@/lib/tmdb";
+import MediaCardSearch from "@/components/media-card-search";
+
+export function RightSidebarSearch() {
+  const [query, setQuery] = useState("");
+  const [data, setData] = useState<{ results?: any[] }>({ results: [] });
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        // Assuming searchMulti and getTrending are either Client-safe fetches
+        // or Next.js Server Actions ('use server')
+        const res = query.trim()
+          ? await searchMulti(query.trim())
+          : await getTrending();
+
+        setData(res || { results: [] });
+      } catch (error) {
+        console.error("Error fetching TMDB data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    // Debounce: Wait 300ms after the user stops typing before making the API call
+    const delayDebounceFn = setTimeout(() => {
+      fetchData();
+    }, 300);
+
+    return () => clearTimeout(delayDebounceFn);
+  }, [query]);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <TypographyH4>Search</TypographyH4>
+      <Input
+        placeholder="Search movies, shows, and people..."
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        autoFocus
+      />
+
+      <div className="mt-4 grid grid-cols-1 gap-4">
+        {loading ? (
+          <></>
+        ) : (
+          data.results?.map((item) => (
+            <MediaCardSearch
+              key={`${item.media_type}-${item.id}`}
+              media={item}
+            />
+          ))
+        )}
+
+        {!loading && data.results?.length === 0 && query.trim() && (
+          <p className="text-muted-foreground text-sm">No results found.</p>
+        )}
+      </div>
+    </div>
+  );
+}

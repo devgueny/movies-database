@@ -54,7 +54,8 @@ export default async function HomePage() {
           <UserName />!
         </h1>
         <p className="mx-auto mb-8 max-w-md text-base leading-relaxed font-light text-neutral-400 md:text-lg">
-          Your ultimate watch history, mastered.
+          Your ultimate watch history, mastered. Keep track of movies and TV
+          shows you love (or despise)!
         </p>
         <Button
           size={"lg"}

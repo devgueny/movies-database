@@ -16,7 +16,8 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { AnimatePresence, motion } from "motion/react";
 
 export function RightSidebar() {
-  const { rightSidebarOpen, setRightSidebarOpen } = useRightSidebarOpen();
+  const { rightSidebarOpen, setRightSidebarOpen, content } =
+    useRightSidebarOpen();
   const isDesktop = !useIsMobile();
 
   if (isDesktop) {
@@ -38,12 +39,13 @@ export function RightSidebar() {
             exit={{ width: 0, opacity: 0, marginLeft: 0, marginRight: 0 }}
           >
             <motion.div
-              className="bg-background relative flex h-full w-96! flex-1 flex-col rounded-xl p-5 shadow-sm"
+              className="bg-background relative flex h-full w-96! flex-1 flex-col overflow-scroll rounded-xl p-5 shadow-sm"
               initial={{ x: 150 }}
               animate={{ x: 0 }}
               exit={{ x: 150 }}
               transition={{ type: "spring", stiffness: 200, damping: 20 }}
             >
+              {content}
               {/* <Card className="h-full w-full">
                 <CardHeader className="text-left">
                   <CardTitle className="text-2xl">Note</CardTitle>
