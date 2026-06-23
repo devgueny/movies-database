@@ -2,6 +2,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  increment,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -14,6 +15,7 @@ const mediaListsRef = (listId: string) =>
 
 const mediaRef = (uid: string, mediaId: string) =>
   doc(db, "users", uid, "media", mediaId);
+const statsRef = (uid: string) => doc(db, "users", uid, "stats", "main");
 
 export async function addMediaToList(
   listId: string,
@@ -36,6 +38,13 @@ export async function toggleWatched(
     {
       watched,
       watchedAt: watched ? serverTimestamp() : null,
+    },
+    { merge: true },
+  );
+  await setDoc(
+    statsRef(uid),
+    {
+      mediaCount: increment(watched ? 1 : -1),
     },
     { merge: true },
   );

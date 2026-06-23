@@ -1,8 +1,8 @@
 import { DiscoverSection } from "@/components/home/discover-section";
 import { Footer } from "@/components/home/footer";
+import { Stats } from "@/components/home/stats";
 import { UserName } from "@/components/home/user-name";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { getTrending } from "@/lib/tmdb";
 import {
   Bookmark01Icon,
@@ -72,29 +72,9 @@ export default async function HomePage() {
             </Link>
           </Button>
         </div>
+
         {/* Stats */}
-        <div className="mt-20 grid w-full max-w-4xl gap-4 md:grid-cols-3">
-          <Card className="bg-white/5 ring-white/10 backdrop-blur-xl">
-            <CardContent>
-              <p className="text-4xl font-bold">245</p>
-              <p className="mt-2 text-sm text-neutral-400">Movies Watched</p>
-            </CardContent>
-          </Card>
-          <Card className="bg-white/5 ring-white/10 backdrop-blur-xl">
-            <CardContent>
-              <p className="text-4xl font-bold">38</p>
-              <p className="mt-2 text-sm text-neutral-400">
-                Currently Watching
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="bg-white/5 ring-white/10 backdrop-blur-xl">
-            <CardContent>
-              <p className="text-4xl font-bold">12</p>
-              <p className="mt-2 text-sm text-neutral-400">Custom Lists</p>
-            </CardContent>
-          </Card>
-        </div>
+        <Stats />
 
         <div className="mt-20">
           <DiscoverSection

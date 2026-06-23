@@ -119,8 +119,12 @@ export async function MediaDisplay({
               <>{year}</>
               <TypographyH4>·</TypographyH4>
               <>{contentRating}</>
-              <TypographyH4>·</TypographyH4>
-              <>{genre[0].name}</>
+              {genre[0] && (
+                <>
+                  <TypographyH4>·</TypographyH4>
+                  <>{genre[0].name}</>
+                </>
+              )}
             </div>
             {media.ratings && (
               <div className="flex gap-3">

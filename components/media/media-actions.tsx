@@ -1,20 +1,25 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { useRightSidebarOpen } from "@/context/right-sidebar-open-context";
 import { useMovieActions } from "@/hooks/useMediaActions";
 import { useUserMedia } from "@/hooks/useUserMedia";
+import { auth } from "@/lib/firebase";
 import {
   AddSquareIcon,
   Bookmark02Icon,
+  PlayIcon,
   PlayListIcon,
   Tick02Icon,
+  ViewIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useAuthState } from "react-firebase-hooks/auth";
 import { toast } from "sonner";
 import { Card, CardContent } from "../ui/card";
-import { useRightSidebarOpen } from "@/context/right-sidebar-open-context";
 
 type Props = {
   mediaId: number;
@@ -27,6 +32,9 @@ export function MediaActions({ mediaId, youtubeUrl }: Props) {
     mediaId.toString(),
   );
   const { setRightSidebarOpen } = useRightSidebarOpen();
+  const [currentUser] = useAuthState(auth);
+
+  const router = useRouter();
 
   useEffect(() => {
     if (userMediaError) {
@@ -46,11 +54,19 @@ export function MediaActions({ mediaId, youtubeUrl }: Props) {
         <Button
           onClick={() => {
             if (!userMediaLoading) {
-              actions.markWatched(mediaId.toString(), !media?.watched);
+              if (currentUser) {
+                actions.markWatched(mediaId.toString(), !media?.watched);
+              } else {
+                router.push("/login");
+              }
             }
           }}
         >
-          <HugeiconsIcon icon={Tick02Icon} strokeWidth={2} />
+          {media?.watched ? (
+            <HugeiconsIcon icon={Tick02Icon} strokeWidth={2} />
+          ) : (
+            <HugeiconsIcon icon={ViewIcon} strokeWidth={2} />
+          )}
           {media?.watched ? "Watched" : "Mark watched"}
         </Button>
         {youtubeUrl && (

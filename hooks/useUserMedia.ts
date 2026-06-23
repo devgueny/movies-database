@@ -27,6 +27,23 @@ export function useUserMovies() {
   };
 }
 
+export function useUserStats() {
+  const [user, authLoading] = useAuthState(auth);
+
+  const ref = user ? doc(db, "users", user.uid, "stats", "main") : null;
+
+  const [snapshot, loading, error] = useDocument(ref);
+
+  const stats = snapshot?.exists() ? snapshot.data() : null;
+
+  return {
+    stats,
+    loading: authLoading || loading,
+    error,
+    user,
+  };
+}
+
 export function useUserMedia(mediaId: string) {
   const [user, authLoading] = useAuthState(auth);
   const ref = user ? doc(db, "users", user.uid, "media", mediaId) : null;
