@@ -1,70 +1,109 @@
+import { DiscoverSection } from "@/components/home/discover-section";
+import { Footer } from "@/components/home/footer";
 import { UserName } from "@/components/home/user-name";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { getTrending } from "@/lib/tmdb";
+import {
+  Bookmark01Icon,
+  Search01Icon,
+  StarsIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
 
 export default async function HomePage() {
+  const trending = await getTrending();
+
   return (
-    <main className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#08080a] text-white">
-      {/* 1. Injecting a smooth custom floating animation */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(3deg); }
-        }
-        .animate-float {
-          animation: float 6s ease-in-out infinite;
-        }
-      `,
-        }}
-      />
+    <main className="relative">
+      {/* Ambient background */}
+      <div className="pointer-events-none absolute top-0 left-1/4 h-125 w-125 rounded-full bg-indigo-600/10 blur-[140px]" />
+      <div className="pointer-events-none absolute right-0 bottom-0 h-150 w-150 rounded-full bg-purple-600/10 blur-[160px]" />
 
-      {/* 2. Ambient Background Glows */}
-      <div className="pointer-events-none absolute top-1/4 left-1/3 h-100 w-100 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-600/10 blur-[120px]" />
-      <div className="pointer-events-none absolute right-1/3 bottom-1/4 h-125 w-125 translate-x-1/2 translate-y-1/2 rounded-full bg-purple-600/10 blur-[140px]" />
+      {/* Grid */}
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)] bg-size-[4rem_4rem] opacity-50 dark:bg-[linear-gradient(to_right,#16161a_1px,transparent_1px),linear-gradient(to_bottom,#16161a_1px,transparent_1px)]" />
 
-      {/* 3. High-Tech Grid Overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#16161a_1px,transparent_1px),linear-gradient(to_bottom,#16161a_1px,transparent_1px)] mask-[radial-gradient(ellipse_60%_50%_at_50%_50%,#000_40%,transparent_100%)] bg-size-[4rem_4rem] opacity-60" />
+      {/* Purple Glow */}
+      <div className="pointer-events-none absolute top-0 left-1/4 h-125 w-125 rounded-full bg-violet-500/8 blur-[160px] dark:bg-violet-600/10" />
 
-      {/* 4. The Orb Centerpiece Container */}
-      <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
-        {/* Colorful Outer Aura Behind the Orb */}
-        <div className="absolute h-72 w-72 animate-pulse rounded-full bg-linear-to-tr from-purple-600 via-indigo-500 to-cyan-400 opacity-30 blur-[80px] duration-8000 md:h-96 md:w-96" />
+      {/* Blue Glow */}
+      <div className="pointer-events-none absolute right-0 bottom-0 h-125 w-125 rounded-full bg-sky-500/8 blur-[160px] dark:bg-purple-600/10" />
 
-        {/* The 3D Black Orb */}
-        <div className="animate-float relative flex h-64 w-64 items-center justify-center rounded-full border border-neutral-800/30 bg-linear-to-br from-neutral-800 via-neutral-950 to-black shadow-[inset_10px_10px_25px_rgba(255,255,255,0.12),inset_-15px_-15px_30px_rgba(0,0,0,0.9),0_30px_60px_rgba(0,0,0,0.8)] md:h-80 md:w-80">
-          {/* Specular Highlight Reflection (Top Left) */}
-          <div className="absolute top-6 left-12 h-10 w-20 rotate-[-25deg] rounded-full bg-linear-to-b from-white/15 to-transparent blur-[1px]" />
+      {/* Fade */}
+      <div className="pointer-events-none absolute inset-0 bg-radial-[ellipse_80%_60%_at_50%_20%] from-white/0 via-white/40 to-zinc-50 dark:bg-radial-[at_center] dark:from-transparent dark:via-[#08080a]/20 dark:to-[#08080a]" />
 
-          {/* Subtle Rim Light Reflection (Bottom Right) */}
-          <div className="absolute right-16 bottom-4 h-6 w-24 rotate-15 rounded-full bg-linear-to-t from-white/5 to-transparent blur-[2px]" />
-
-          {/* Inner Core Deepness */}
-          <div className="h-[85%] w-[85%] rounded-full bg-linear-to-tl from-neutral-900/40 to-transparent blur-xs" />
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col items-center justify-center px-6 pt-24">
+        {/* Badge */}
+        <div className="mb-6 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-4 py-1 text-xs font-medium tracking-widest text-indigo-400 uppercase backdrop-blur-sm">
+          Free User
         </div>
-      </div>
-
-      <div className="pointer-events-auto relative z-10 max-w-2xl px-6 text-center selection:bg-purple-500/30">
-        <span className="mb-6 inline-block rounded-full border border-indigo-800/30 bg-indigo-950/40 px-3 py-1 font-mono text-xs tracking-widest text-indigo-400 uppercase backdrop-blur-sm">
-          Movie App
-        </span>
-        <h1 className="mb-6 bg-linear-to-b from-neutral-50 via-neutral-200 to-neutral-500 bg-clip-text text-5xl font-black tracking-tighter text-transparent drop-shadow-sm md:text-7xl">
-          Welcome
-          <UserName />!
+        {/* Heading */}
+        <h1 className="max-w-4xl text-center text-5xl leading-15 font-black tracking-tight md:text-7xl md:leading-20">
+          Welcome back,
+          <br />
+          <span className="text-zinc-900 dark:bg-linear-to-r dark:from-white dark:via-neutral-200 dark:to-neutral-400 dark:bg-clip-text dark:text-transparent">
+            <UserName />
+          </span>
         </h1>
-        <p className="mx-auto mb-8 max-w-md text-base leading-relaxed font-light text-neutral-400 md:text-lg">
-          Your ultimate watch history, mastered. Keep track of movies and TV
-          shows you love (or despise)!
+        {/* Description */}
+        <p className="mt-6 max-w-2xl text-center text-lg leading-relaxed text-neutral-400">
+          Discover new movies, track every episode, build watchlists, and keep
+          your entire viewing history organized in one place.
         </p>
-        <Button
-          size={"lg"}
-          variant={"secondary"}
-          className="bg-neutral-50 px-8! py-6! text-black hover:bg-neutral-200"
-          asChild
-        >
-          <Link href={"/discover"}>Explore</Link>
-        </Button>
+        {/* CTA Buttons */}
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <Button size="lg" className="h-12 px-8" asChild>
+            <Link href="/discover">
+              <HugeiconsIcon icon={Search01Icon} className="mr-2" size={18} />
+              Discover
+            </Link>
+          </Button>
+
+          <Button
+            size="lg"
+            variant="outline"
+            className="h-12 border-white/10 bg-white/5 px-8 backdrop-blur-sm"
+            asChild
+          >
+            <Link href="/lists">
+              <HugeiconsIcon icon={Bookmark01Icon} className="mr-2" size={18} />
+              My Lists
+            </Link>
+          </Button>
+        </div>
+        {/* Stats */}
+        <div className="mt-20 grid w-full max-w-4xl gap-4 md:grid-cols-3">
+          <Card className="bg-white/5 ring-white/10 backdrop-blur-xl">
+            <CardContent>
+              <p className="text-4xl font-bold">245</p>
+              <p className="mt-2 text-sm text-neutral-400">Movies Watched</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-white/5 ring-white/10 backdrop-blur-xl">
+            <CardContent>
+              <p className="text-4xl font-bold">38</p>
+              <p className="mt-2 text-sm text-neutral-400">
+                Currently Watching
+              </p>
+            </CardContent>
+          </Card>
+          <Card className="bg-white/5 ring-white/10 backdrop-blur-xl">
+            <CardContent>
+              <p className="text-4xl font-bold">12</p>
+              <p className="mt-2 text-sm text-neutral-400">Custom Lists</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="mt-20">
+          <DiscoverSection
+            title="Trending right now"
+            icon={StarsIcon}
+            results={trending.results}
+          />
+        </div>
+        <Footer />
       </div>
     </main>
   );

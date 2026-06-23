@@ -32,11 +32,7 @@ export function TopCast({ media }: Props) {
 
   return (
     <Section title="Top Cast" icon={UserCircle02Icon}>
-      <Carousel
-        opts={{
-          align: "start",
-        }}
-      >
+      <Carousel>
         <CarouselContent>
           {cast.map((person) => (
             <CarouselItem

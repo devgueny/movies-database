@@ -9,7 +9,7 @@ import { getPosterUrl } from "@/lib/tmdb-images";
 import { formatMinutes, getContentRating } from "@/lib/utils";
 import { MovieDetails, TVDetails } from "@/types/tmdb";
 import { ImageNotFound01Icon, StarsIcon } from "@hugeicons/core-free-icons";
-import { DiscoverSection } from "../home/DiscoverSection";
+import { DiscoverSection } from "../home/discover-section";
 import MediaPoster from "../MediaPoster";
 import { TypographyH1 } from "../typography/TypographyH1";
 import { TypographyH4 } from "../typography/TypographyH4";

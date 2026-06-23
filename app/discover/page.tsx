@@ -1,4 +1,4 @@
-import { DiscoverSection } from "@/components/home/DiscoverSection";
+import { DiscoverSection } from "@/components/home/discover-section";
 import { Footer } from "@/components/home/footer";
 import { TypographyH1 } from "@/components/typography/TypographyH1";
 import {

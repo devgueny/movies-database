@@ -44,12 +44,11 @@ export function SidebarMainContent({ children }: { children: ReactNode }) {
       <header
         className={cn(
           cn(
-            "top-0 z-10 flex h-16 shrink-0 gap-2 transition-colors duration-200",
+            "sticky top-0 z-20 flex h-16 shrink-0 gap-2 px-8 transition-colors duration-200",
             isScrolled
               ? "from-background/70 bg-linear-to-b to-transparent"
               : "bg-transparent",
           ),
-          fixedHeader ? "absolute w-full px-4" : "sticky px-8",
         )}
       >
         <div className="flex w-full items-center justify-between gap-2 px-0">
@@ -60,10 +59,7 @@ export function SidebarMainContent({ children }: { children: ReactNode }) {
                 buttonBackground && "bg-input/80",
               )}
             >
-              <SidebarTrigger
-                size={"icon-sm"}
-                className={isHomePage ? "text-white" : ""}
-              />
+              <SidebarTrigger size={"icon-sm"} />
             </div>
             <div
               className={cn(
@@ -75,7 +71,6 @@ export function SidebarMainContent({ children }: { children: ReactNode }) {
                 onClick={() => router.back()}
                 size={"icon-sm"}
                 variant="ghost"
-                className={isHomePage ? "text-white" : ""}
               >
                 <HugeiconsIcon icon={ArrowLeftIcon} strokeWidth={2} />
               </Button>
@@ -83,7 +78,6 @@ export function SidebarMainContent({ children }: { children: ReactNode }) {
                 onClick={() => router.forward()}
                 size={"icon-sm"}
                 variant="ghost"
-                className={isHomePage ? "text-white" : ""}
               >
                 <HugeiconsIcon icon={ArrowRightIcon} strokeWidth={2} />
               </Button>
@@ -108,7 +102,6 @@ export function SidebarMainContent({ children }: { children: ReactNode }) {
             <Button
               size={"icon-sm"}
               variant="ghost"
-              className={isHomePage ? "text-white" : ""}
               onClick={() => {
                 setRightSidebarOpen(!rightSidebarOpen);
                 setContent(<RightSidebarSearch />);
@@ -119,7 +112,7 @@ export function SidebarMainContent({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <div className={isHomePage ? "" : "px-10"}>{children}</div>
+      <div className={isHomePage ? "-mt-16" : "px-10"}>{children}</div>
       <Toaster />
     </SidebarInset>
   );

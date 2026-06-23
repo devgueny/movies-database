@@ -13,6 +13,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useRightSidebarOpen } from "@/context/right-sidebar-open-context";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Cancel01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { AnimatePresence, motion } from "motion/react";
 
 export function RightSidebar() {
@@ -65,12 +67,6 @@ export function RightSidebar() {
                 <CardFooter>
                 </CardFooter>
               </Card> */}
-              <Button
-                onClick={() => setRightSidebarOpen(false)}
-                className="w-full"
-              >
-                Close
-              </Button>
             </motion.div>
           </motion.div>
         )}

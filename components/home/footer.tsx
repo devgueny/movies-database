@@ -3,8 +3,8 @@ import Link from "next/link";
 export function Footer() {
   return (
     <>
-      <hr className="mt-10 mb-5" />
-      <footer className="mb-8 flex justify-between text-sm">
+      <hr className="mt-10 mb-5 w-full" />
+      <footer className="mb-8 flex w-full justify-between text-sm">
         <span>Movies</span>
         <span>
           Data provided by{" "}

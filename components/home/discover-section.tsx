@@ -1,13 +1,11 @@
 import MediaCard from "@/components/MediaCard";
-import { TypographyH4 } from "@/components/typography/TypographyH4";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { DisplayMedia, Media, MediaType } from "@/types/tmdb";
-import { ArrowUpRight02Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon, IconSvgElement } from "@hugeicons/react";
+import { DisplayMedia } from "@/types/tmdb";
+import { IconSvgElement } from "@hugeicons/react";
 import { Section } from "../Section";
 
 export function DiscoverSection({
