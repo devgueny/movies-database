@@ -40,7 +40,7 @@ export default function RootLayout({
       )}
       suppressHydrationWarning
     >
-      <body className="h-full">
+      <body className="h-full selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

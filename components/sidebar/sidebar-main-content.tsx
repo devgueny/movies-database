@@ -103,8 +103,8 @@ export function SidebarMainContent({ children }: { children: ReactNode }) {
               size={"icon-sm"}
               variant="ghost"
               onClick={() => {
-                setRightSidebarOpen(!rightSidebarOpen);
                 setContent(<RightSidebarSearch />);
+                setRightSidebarOpen(!rightSidebarOpen);
               }}
             >
               <HugeiconsIcon icon={Search01Icon} strokeWidth={2} />

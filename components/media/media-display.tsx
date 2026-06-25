@@ -7,19 +7,19 @@ import {
 } from "@/lib/tmdb";
 import { getPosterUrl } from "@/lib/tmdb-images";
 import { formatMinutes, getContentRating } from "@/lib/utils";
-import { MovieDetails, TVDetails } from "@/types/tmdb";
 import { ImageNotFound01Icon, StarsIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { headers } from "next/headers";
 import { DiscoverSection } from "../home/discover-section";
+import { Footer } from "../home/footer";
 import MediaPoster from "../MediaPoster";
 import { TypographyH1 } from "../typography/TypographyH1";
 import { TypographyH4 } from "../typography/TypographyH4";
 import { MediaActions } from "./media-actions";
-import { TopCast } from "./top-cast";
-import { WatchProviders } from "./providers/watch-providers";
-import { Footer } from "../home/footer";
+import { WatchProvidersOverview } from "./providers/watch-providers-overview";
 import { RatingIcons } from "./rating-icons/rating-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { Reviews } from "./reviews";
+import { TopCast } from "./top-cast";
 
 export async function MediaDisplay({
   media,
@@ -77,6 +77,11 @@ export async function MediaDisplay({
     isMovie ? "movie" : "tv",
     media.id.toString(),
   );
+
+  const h = await headers();
+
+  const country = h.get("x-vercel-ip-country") || h.get("cf-ipcountry") || "US";
+
   return (
     <>
       <div className="flex flex-col gap-6">
@@ -162,11 +167,9 @@ export async function MediaDisplay({
             </p>
             <MediaActions mediaId={media.id} youtubeUrl={youtubeUrl} />
           </div>
-          <div className="flex w-1/4 shrink-0 flex-col gap-4">
-            <TypographyH4>Where to Watch</TypographyH4>
-            <div className="bg-accent h-full w-full rounded-3xl"></div>
-          </div>
+          <WatchProvidersOverview providers={providers} userCountry={country} />
         </div>
+        {/* <WatchProvidersExplorer data={providers} defaultCountry={userCountry} /> */}
         <TopCast media={media} />
 
         <Reviews isMovie={isMovie} mediaId={media.id.toString()} />

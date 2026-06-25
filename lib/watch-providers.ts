@@ -1,85 +1,150 @@
-import { WatchProvider, WatchProvidersResponse } from "@/types/tmdb";
+export type ProviderType = "flatrate" | "rent" | "buy" | "free" | "ads";
 
-export type ProviderGroup = {
-  provider: WatchProvider;
-  countries: string[];
-};
-
-export type GroupedProviders = {
-  streaming: ProviderGroup[];
-  free: ProviderGroup[];
-  rent: ProviderGroup[];
-};
-
-function addProvider(
-  map: Map<number, ProviderGroup>,
-  provider: WatchProvider,
-  countryCode: string,
-) {
-  const existing = map.get(provider.provider_id);
-
-  if (existing) {
-    if (!existing.countries.includes(countryCode)) {
-      existing.countries.push(countryCode);
-    }
-    return;
-  }
-
-  map.set(provider.provider_id, {
-    provider,
-    countries: [countryCode],
-  });
+export interface TmdbWatchProvider {
+  provider_id: number;
+  provider_name: string;
+  logo_path: string;
+  display_priority: number;
 }
 
-export function groupProviders(
-  providers: WatchProvidersResponse,
-  selectedCountry: string,
-): GroupedProviders {
-  const streaming = new Map<number, ProviderGroup>();
-  const free = new Map<number, ProviderGroup>();
-  const rent = new Map<number, ProviderGroup>();
+export interface CountryWatchOptions {
+  link: string;
+  flatrate?: TmdbWatchProvider[];
+  rent?: TmdbWatchProvider[];
+  buy?: TmdbWatchProvider[];
+  free?: TmdbWatchProvider[];
+  ads?: TmdbWatchProvider[];
+}
 
-  Object.entries(providers.results).forEach(([countryCode, country]) => {
-    country.flatrate?.forEach((provider) =>
-      addProvider(streaming, provider, countryCode),
-    );
+export interface WatchProvidersResponse {
+  id: number;
+  results: Record<string, CountryWatchOptions>;
+}
 
-    country.ads?.forEach((provider) =>
-      addProvider(streaming, provider, countryCode),
-    );
+export const PROVIDER_TYPE_LABELS: Record<ProviderType, string> = {
+  flatrate: "Stream",
+  rent: "Rent",
+  buy: "Buy",
+  free: "Free",
+  ads: "Free with ads",
+};
 
-    country.free?.forEach((provider) =>
-      addProvider(free, provider, countryCode),
-    );
+const DEFAULT_TYPES: ProviderType[] = [
+  "flatrate",
+  "free",
+  "ads",
+  "rent",
+  "buy",
+];
 
-    country.rent?.forEach((provider) =>
-      addProvider(rent, provider, countryCode),
-    );
+/** Builds a TMDB image URL for a provider logo. */
+export function getProviderLogoUrl(
+  logoPath: string,
+  size: "w45" | "w92" | "w154" = "w92",
+) {
+  return `https://image.tmdb.org/t/p/${size}${logoPath}`;
+}
 
-    country.buy?.forEach((provider) =>
-      addProvider(rent, provider, countryCode),
-    );
-  });
+/** Converts an ISO 3166-1 country code ("US", "FR"...) to a flag emoji. */
+export function countryCodeToFlag(countryCode: string) {
+  const codePoints = countryCode
+    .toUpperCase()
+    .split("")
+    .map((char) => 127397 + char.charCodeAt(0));
+  return String.fromCodePoint(...codePoints);
+}
 
-  const selected = providers.results[selectedCountry];
+let regionNames: Intl.DisplayNames | null = null;
+function getRegionNames() {
+  if (!regionNames) {
+    regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+  }
+  return regionNames;
+}
 
-  return {
-    streaming: Array.from(streaming.values()).filter((item) =>
-      selected?.flatrate?.some(
-        (p) => p.provider_id === item.provider.provider_id,
-      ),
-    ),
+/** Converts a country code to a human-readable name ("US" -> "United States"). */
+export function getCountryName(countryCode: string) {
+  try {
+    return getRegionNames().of(countryCode) ?? countryCode;
+  } catch {
+    return countryCode;
+  }
+}
 
-    free: Array.from(free.values()).filter((item) =>
-      selected?.free?.some((p) => p.provider_id === item.provider.provider_id),
-    ),
+export interface ServiceCountryEntry {
+  code: string;
+  name: string;
+  link: string;
+  types: ProviderType[];
+}
 
-    rent: Array.from(rent.values()).filter(
-      (item) =>
-        selected?.rent?.some(
-          (p) => p.provider_id === item.provider.provider_id,
-        ) ||
-        selected?.buy?.some((p) => p.provider_id === item.provider.provider_id),
-    ),
-  };
+export interface ProviderWithAvailability extends TmdbWatchProvider {
+  countries: ServiceCountryEntry[];
+}
+
+/**
+ * Inverts the TMDB response: instead of country -> providers, returns
+ * provider -> countries it's available in (with the offer type per country).
+ */
+export function groupByService(
+  data: WatchProvidersResponse,
+  types: ProviderType[] = DEFAULT_TYPES,
+): ProviderWithAvailability[] {
+  const map = new Map<number, ProviderWithAvailability>();
+
+  for (const [code, countryData] of Object.entries(data.results)) {
+    for (const type of types) {
+      const providers = countryData[type];
+      if (!providers?.length) continue;
+
+      for (const provider of providers) {
+        let entry = map.get(provider.provider_id);
+        if (!entry) {
+          entry = { ...provider, countries: [] };
+          map.set(provider.provider_id, entry);
+        }
+
+        let country = entry.countries.find((c) => c.code === code);
+        if (!country) {
+          country = {
+            code,
+            name: getCountryName(code),
+            link: countryData.link,
+            types: [],
+          };
+          entry.countries.push(country);
+        }
+        if (!country.types.includes(type)) country.types.push(type);
+      }
+    }
+  }
+
+  return Array.from(map.values())
+    .map((entry) => ({
+      ...entry,
+      countries: entry.countries.sort((a, b) => a.name.localeCompare(b.name)),
+    }))
+    .sort((a, b) => a.display_priority - b.display_priority);
+}
+
+export interface CountryOption {
+  code: string;
+  name: string;
+}
+
+/** Returns every country this title has any availability data for, A-Z. */
+export function getAvailableCountries(
+  data: WatchProvidersResponse,
+): CountryOption[] {
+  return Object.keys(data.results)
+    .map((code) => ({ code, name: getCountryName(code) }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Returns the raw per-type provider lists for one country, if any. */
+export function getCountryAvailability(
+  data: WatchProvidersResponse,
+  countryCode: string,
+): CountryWatchOptions | undefined {
+  return data.results[countryCode];
 }

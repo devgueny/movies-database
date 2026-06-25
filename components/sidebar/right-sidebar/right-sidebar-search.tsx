@@ -7,6 +7,7 @@ import { getTrending, searchMulti } from "@/lib/tmdb";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useEffect, useState } from "react";
+import { CloseButton } from "./close-button";
 
 export function RightSidebarSearch() {
   const [query, setQuery] = useState("");
@@ -43,14 +44,7 @@ export function RightSidebarSearch() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Button
-        onClick={() => setRightSidebarOpen(false)}
-        size={"icon-sm"}
-        variant="ghost"
-        className="absolute top-4 right-5"
-      >
-        <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
-      </Button>
+      <CloseButton />
       <TypographyH4>Search</TypographyH4>
       <Input
         placeholder="Search movies, shows, and people..."
