@@ -18,7 +18,7 @@ import { TypographyH4 } from "../typography/TypographyH4";
 import { MediaActions } from "./media-actions";
 import { WatchProvidersOverview } from "./providers/watch-providers-overview";
 import { RatingIcons } from "./rating-icons/rating-icons";
-// import { Reviews } from "./reviews";
+import { Reviews } from "./reviews";
 import { TopCast } from "./top-cast";
 
 export async function MediaDisplay({
@@ -172,7 +172,7 @@ export async function MediaDisplay({
         {/* <WatchProvidersExplorer data={providers} defaultCountry={userCountry} /> */}
         <TopCast media={media} />
 
-        {/* <Reviews isMovie={isMovie} mediaId={media.id.toString()} /> */}
+        <Reviews isMovie={isMovie} mediaId={media.id.toString()} />
 
         <DiscoverSection
           title={`Similar ${isMovie ? "Movies" : "Shows"}`}
