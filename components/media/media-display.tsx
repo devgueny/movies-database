@@ -94,7 +94,7 @@ export async function MediaDisplay({
           />
         )}
         <div className="flex justify-center gap-2">
-          <div className="w-1/3 max-w-80 shrink-0 rounded-4xl shadow-2xl shadow-black/50">
+          <div className="aspect-2/3 w-1/3 max-w-80 shrink-0 rounded-4xl shadow-2xl shadow-black/50">
             {media.poster_path ? (
               <MediaPoster
                 media={media}

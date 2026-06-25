@@ -23,7 +23,7 @@ export default function MediaPoster({
   return (
     <div
       className={cn(
-        "relative aspect-2/3 w-full overflow-hidden rounded-4xl select-none",
+        "relative aspect-2/3 h-full w-full overflow-hidden rounded-4xl select-none",
         // shadow ? "shadow-2xl" : "",
       )}
     >
