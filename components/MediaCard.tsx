@@ -17,6 +17,9 @@ interface Props {
 }
 
 export default function MediaCard({ media, priority = false }: Props) {
+  if (media.media_type === "person") {
+    return null;
+  }
   const isMovie = "title" in media;
   const mediaTypePath = isMovie ? "movies" : "shows";
 

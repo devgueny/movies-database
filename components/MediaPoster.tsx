@@ -17,6 +17,9 @@ export default function MediaPoster({
   size = "w500",
   shadow = false,
 }: Props) {
+  if (media.media_type === "person") {
+    return null;
+  }
   return (
     <div
       className={cn(
