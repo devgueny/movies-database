@@ -18,6 +18,7 @@ import { TypographyH4 } from "../typography/TypographyH4";
 import { MediaActions } from "./media-actions";
 import { WatchProvidersOverview } from "./providers/watch-providers-overview";
 import { RatingIcons } from "./rating-icons/rating-icons";
+import RatingSystem from "./rating-system";
 import { Reviews } from "./reviews";
 import { TopCast } from "./top-cast";
 
@@ -169,7 +170,6 @@ export async function MediaDisplay({
           </div>
           <WatchProvidersOverview providers={providers} userCountry={country} />
         </div>
-        {/* <WatchProvidersExplorer data={providers} defaultCountry={userCountry} /> */}
         <TopCast media={media} />
 
         <Reviews isMovie={isMovie} mediaId={media.id.toString()} />

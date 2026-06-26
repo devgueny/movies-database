@@ -129,6 +129,8 @@
   }
 }
 
+/* Popcorn Animation */
+
 @keyframes jiggle {
   0%,
   100% {
@@ -141,4 +143,48 @@
 
 @theme {
   --animate-jiggle: jiggle 0.5s ease-in-out infinite;
+}
+
+aside.EmojiPickerReact {
+  font-family:
+    var(--font-sans),
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 1. Main Container Layout */
+  --epr-bg-color: var(--popover);
+  --epr-text-color: var(--popover-foreground);
+  --epr-picker-border-color: var(--border);
+  --epr-picker-border-radius: calc(var(--radius) * 1.8);
+
+  /* 2. Dark Mode Mapping Alignment */
+  --epr-dark-bg-color: var(--popover);
+  --epr-dark-text-color: var(--popover-foreground);
+  --epr-dark-picker-border-color: var(--border);
+
+  /* 3. Interactive States (Hover/Focus) */
+  --epr-hover-bg-color: var(--accent);
+  --epr-focus-bg-color: var(--accent);
+
+  /* 4. Category Tabs & Sticky Headers */
+  --epr-category-label-bg-color: var(--popover);
+  --epr-category-label-text-color: var(--muted-foreground);
+  --epr-category-icon-active-color: var(--primary);
+  --epr-highlight-color: var(--primary);
+
+  /* 5. Search Bar Input */
+  --epr-search-input-bg-color: var(--input);
+  --epr-search-input-bg-color-active: var(--input);
+  --epr-search-input-text-color: var(--foreground);
+  --epr-search-input-placeholder-color: var(--muted-foreground);
+  --epr-search-input-border-color: var(--border);
+  --epr-search-input-border-radius: 100px;
+
+  /* 6. Bottom Preview Panel */
+  --epr-preview-text-color: var(--muted-foreground);
 }

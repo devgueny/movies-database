@@ -20,6 +20,7 @@ import { useEffect } from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { toast } from "sonner";
 import { Card, CardContent } from "../ui/card";
+import RatingSystem from "./rating-system";
 
 type Props = {
   mediaId: number;
@@ -49,51 +50,53 @@ export function MediaActions({ mediaId, youtubeUrl }: Props) {
   }, [actions.error]);
 
   return (
-    <Card className="bg-card w-fit p-4">
-      <CardContent className="flex items-center justify-center gap-2 p-0">
-        <Button
-          onClick={() => {
-            if (!userMediaLoading) {
-              if (currentUser) {
-                actions.markWatched(mediaId.toString(), !media?.watched);
-              } else {
-                router.push("/login");
+    <>
+      <Card className="bg-card w-fit p-4">
+        <CardContent className="flex items-center justify-center gap-2 p-0">
+          <Button
+            onClick={() => {
+              if (!userMediaLoading) {
+                if (currentUser) {
+                  actions.markWatched(mediaId.toString(), !media?.watched);
+                } else {
+                  router.push("/login");
+                }
               }
-            }
-          }}
-        >
-          {media?.watched ? (
-            <HugeiconsIcon icon={Tick02Icon} strokeWidth={2} />
-          ) : (
-            <HugeiconsIcon icon={ViewIcon} strokeWidth={2} />
-          )}
-          {media?.watched ? "Watched" : "Mark watched"}
-        </Button>
-        {youtubeUrl && (
-          <Button variant={"secondary"} asChild>
-            <Link className="" href={youtubeUrl} target="_blank">
-              <HugeiconsIcon icon={PlayListIcon} strokeWidth={2} />
-            </Link>
+            }}
+          >
+            {media?.watched ? (
+              <HugeiconsIcon icon={Tick02Icon} strokeWidth={2} />
+            ) : (
+              <HugeiconsIcon icon={ViewIcon} strokeWidth={2} />
+            )}
+            {media?.watched ? "Watched" : "Mark watched"}
           </Button>
-        )}
-        <Button variant={"secondary"}>
-          <HugeiconsIcon icon={Bookmark02Icon} strokeWidth={2} />
-        </Button>
-        <Button
-          variant={"secondary"}
-          onClick={() => {
-            if (!userMediaLoading) {
-              setRightSidebarOpen(true);
-              actions.addMediaToList(
-                "xiBiggcMsWhAVykmhsXu",
-                mediaId.toString(),
-              );
-            }
-          }}
-        >
-          <HugeiconsIcon icon={AddSquareIcon} strokeWidth={2} />
-        </Button>
-      </CardContent>
-    </Card>
+          {youtubeUrl && (
+            <Button variant={"secondary"} asChild>
+              <Link className="" href={youtubeUrl} target="_blank">
+                <HugeiconsIcon icon={PlayListIcon} strokeWidth={2} />
+              </Link>
+            </Button>
+          )}
+          <Button variant={"secondary"}>
+            <HugeiconsIcon icon={Bookmark02Icon} strokeWidth={2} />
+          </Button>
+          <Button
+            variant={"secondary"}
+            onClick={() => {
+              if (!userMediaLoading) {
+                setRightSidebarOpen(true);
+                actions.addMediaToList(
+                  "xiBiggcMsWhAVykmhsXu",
+                  mediaId.toString(),
+                );
+              }
+            }}
+          >
+            <HugeiconsIcon icon={AddSquareIcon} strokeWidth={2} />
+          </Button>
+        </CardContent>
+      </Card>
+    </>
   );
 }
