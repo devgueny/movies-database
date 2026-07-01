@@ -8,6 +8,8 @@ import RatingSystem from "../rating-system";
 import { Textarea } from "@/components/ui/textarea";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { useEffect, useState } from "react";
+import { WhereToWatchSummary } from "./where-to-watch-summary";
+import { ProviderCatalogEntry } from "@/lib/tmdb-provider-catalog";
 
 const PLACEHOLDER_QUOTES = [
   "Type your Oscar-winning insights here...",
@@ -25,10 +27,12 @@ const PLACEHOLDER_QUOTES = [
 export function WatchProvidersOverview({
   providers,
   userCountry,
+  catalog,
 }: {
   providers: WatchProvidersResponse;
   /** ISO 3166-1 code to preselect on the "By country" tab, e.g. "US". */
   userCountry?: string;
+  catalog: ProviderCatalogEntry[];
 }) {
   const { rightSidebarOpen, setRightSidebarOpen, setContent } =
     useRightSidebarOpen();
@@ -50,13 +54,14 @@ export function WatchProvidersOverview({
               <WatchProvidersExplorer
                 data={providers}
                 defaultCountry={userCountry}
+                catalog={catalog}
               />,
             );
             setRightSidebarOpen(!rightSidebarOpen);
           }}
         >
-          <TypographyH4>Where to Watch</TypographyH4>
-          <div className="bg-accent h-30 w-full rounded-3xl"></div>
+          <FieldLabel>Where to Watch</FieldLabel>
+          <WhereToWatchSummary data={providers} country={userCountry} />
         </div>
         <Field className="flex-1">
           <FieldLabel htmlFor="notes">Notes</FieldLabel>

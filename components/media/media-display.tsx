@@ -21,6 +21,7 @@ import { RatingIcons } from "./rating-icons/rating-icons";
 import RatingSystem from "./rating-system";
 import { Reviews } from "./reviews";
 import { TopCast } from "./top-cast";
+import { getProviderCatalog } from "@/lib/tmdb-provider-catalog";
 
 export async function MediaDisplay({
   media,
@@ -74,14 +75,15 @@ export async function MediaDisplay({
 
   console.log(media);
 
+  const h = await headers();
+
+  const country = h.get("x-vercel-ip-country") || h.get("cf-ipcountry") || "US";
+
   const providers = await getWatchProviders(
     isMovie ? "movie" : "tv",
     media.id.toString(),
   );
-
-  const h = await headers();
-
-  const country = h.get("x-vercel-ip-country") || h.get("cf-ipcountry") || "US";
+  const catalog = await getProviderCatalog("movie", country);
 
   return (
     <>
@@ -168,7 +170,11 @@ export async function MediaDisplay({
             </p>
             <MediaActions mediaId={media.id} youtubeUrl={youtubeUrl} />
           </div>
-          <WatchProvidersOverview providers={providers} userCountry={country} />
+          <WatchProvidersOverview
+            providers={providers}
+            userCountry={country}
+            catalog={catalog}
+          />
         </div>
         <TopCast media={media} />
 

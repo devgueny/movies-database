@@ -1,10 +1,31 @@
+/**
+ * Helpers for working with the TMDB /watch/providers response.
+ *
+ * If you already have a `WatchProvidersResponse` type defined elsewhere
+ * (e.g. alongside your `getWatchProviders` function), delete the types
+ * below and import yours instead — just make sure the shape matches.
+ */
+
 export type ProviderType = "flatrate" | "rent" | "buy" | "free" | "ads";
+
+export interface ProviderPrice {
+  amount: number;
+  currency: string;
+  /** Pre-formatted display string, e.g. "$3.99". */
+  formatted?: string;
+}
 
 export interface TmdbWatchProvider {
   provider_id: number;
   provider_name: string;
   logo_path: string;
   display_priority: number;
+  /**
+   * Not provided by TMDB's /watch/providers endpoint. Populate this yourself
+   * (e.g. from a separate pricing source keyed by provider_id + country) if
+   * you want rent/buy prices to show up — it's only rendered when present.
+   */
+  price?: ProviderPrice;
 }
 
 export interface CountryWatchOptions {

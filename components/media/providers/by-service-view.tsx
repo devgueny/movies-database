@@ -21,12 +21,20 @@ const TYPE_FILTERS: { value: ProviderType | "all"; label: string }[] = [
 
 export function ByServiceView({
   providers,
+  subscribedIds = [],
+  subscribedOnly = false,
 }: {
   providers: ProviderWithAvailability[];
+  subscribedIds?: number[];
+  subscribedOnly?: boolean;
 }) {
   const [typeFilter, setTypeFilter] = useState<ProviderType | "all">("all");
 
   const filtered = providers
+    .filter(
+      (provider) =>
+        !subscribedOnly || subscribedIds.includes(provider.provider_id),
+    )
     .map((provider) => ({
       ...provider,
       countries:
@@ -61,12 +69,18 @@ export function ByServiceView({
 
       {filtered.length === 0 ? (
         <p className="text-muted-foreground py-6 text-sm">
-          Nothing matches this filter for this title.
+          {subscribedOnly
+            ? "None of your services have this title."
+            : "Nothing matches this filter for this title."}
         </p>
       ) : (
-        <div className="grid gap-2">
+        <div className="grid gap-3">
           {filtered.map((provider) => (
-            <ProviderCard key={provider.provider_id} provider={provider} />
+            <ProviderCard
+              key={provider.provider_id}
+              provider={provider}
+              subscribed={subscribedIds.includes(provider.provider_id)}
+            />
           ))}
         </div>
       )}
@@ -74,7 +88,13 @@ export function ByServiceView({
   );
 }
 
-function ProviderCard({ provider }: { provider: ProviderWithAvailability }) {
+function ProviderCard({
+  provider,
+  subscribed,
+}: {
+  provider: ProviderWithAvailability;
+  subscribed: boolean;
+}) {
   const [expanded, setExpanded] = useState(false);
   const visibleCount = 8;
   const countries = expanded
@@ -84,13 +104,22 @@ function ProviderCard({ provider }: { provider: ProviderWithAvailability }) {
 
   return (
     <Card>
-      <CardHeader className="flex items-center gap-3 space-y-0">
+      <CardHeader className="flex items-center gap-3 space-y-0 pb-3">
         <ProviderLogo
           logoPath={provider.logo_path}
           name={provider.provider_name}
         />
         <div className="flex-1">
-          <CardTitle className="text-base">{provider.provider_name}</CardTitle>
+          <div className="flex items-center gap-2">
+            <CardTitle className="text-base">
+              {provider.provider_name}
+            </CardTitle>
+            {subscribed && (
+              <Badge className="px-1.5 font-normal" variant="default">
+                Subscribed
+              </Badge>
+            )}
+          </div>
           <p className="text-muted-foreground text-xs">
             Available in {provider.countries.length}{" "}
             {provider.countries.length === 1 ? "country" : "countries"}

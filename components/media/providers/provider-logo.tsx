@@ -21,6 +21,7 @@ export function ProviderLogo({
         width={size}
         height={size}
         className="h-full w-full object-cover"
+        draggable="false"
         unoptimized
       />
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -16,19 +17,24 @@ import {
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import { ProviderLogo } from "./provider-logo";
 import {
+  PROVIDER_TYPE_LABELS,
   countryCodeToFlag,
   getAvailableCountries,
   getCountryAvailability,
-  PROVIDER_TYPE_LABELS,
   type ProviderType,
   type WatchProvidersResponse,
 } from "@/lib/watch-providers";
-import { Check, ChevronDown } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useMemo, useState } from "react";
-import { ProviderLogo } from "./provider-logo";
-import Link from "next/link";
+import {
+  Check,
+  CheckmarkCircle02Icon,
+  ChevronDown,
+  ChevronsUpDown,
+  Tick02Icon,
+  UnfoldMoreIcon,
+} from "@hugeicons/core-free-icons";
 
 const SECTION_ORDER: ProviderType[] = [
   "flatrate",
@@ -41,10 +47,14 @@ const SECTION_ORDER: ProviderType[] = [
 export function ByCountryView({
   data,
   defaultCountry,
+  subscribedIds = [],
+  subscribedOnly = false,
 }: {
   data: WatchProvidersResponse;
   /** ISO 3166-1 code to preselect, e.g. "US". Falls back to the first available country. */
   defaultCountry?: string;
+  subscribedIds?: number[];
+  subscribedOnly?: boolean;
 }) {
   const countries = useMemo(() => getAvailableCountries(data), [data]);
   const [open, setOpen] = useState(false);
@@ -67,12 +77,6 @@ export function ByCountryView({
     );
   }
 
-  console.log({
-    defaultCountry,
-    countries,
-    hasCountryData: defaultCountry ? !!data.results[defaultCountry] : false,
-  });
-
   return (
     <div className="space-y-4">
       <Popover open={open} onOpenChange={setOpen}>
@@ -90,7 +94,7 @@ export function ByCountryView({
               {selectedCountry?.name ?? "Select a country"}
             </span>
             <HugeiconsIcon
-              icon={ChevronDown}
+              icon={UnfoldMoreIcon}
               className="h-4 w-4 shrink-0 opacity-50"
             />
           </Button>
@@ -111,7 +115,7 @@ export function ByCountryView({
                     }}
                   >
                     <HugeiconsIcon
-                      icon={Check}
+                      icon={Tick02Icon}
                       className={cn(
                         "mr-2 h-4 w-4",
                         selected === country.code ? "opacity-100" : "opacity-0",
@@ -138,7 +142,12 @@ export function ByCountryView({
       {availability && (
         <div className="space-y-5">
           {SECTION_ORDER.map((type) => {
-            const providers = availability[type];
+            const allProviders = availability[type];
+            const providers = subscribedOnly
+              ? allProviders?.filter((p) =>
+                  subscribedIds.includes(p.provider_id),
+                )
+              : allProviders;
             if (!providers?.length) return null;
             return (
               <div key={type}>
@@ -159,13 +168,42 @@ export function ByCountryView({
                         name={provider.provider_name}
                         size={28}
                       />
-                      {provider.provider_name}
+                      <span className="flex flex-col">
+                        <span className="flex items-center gap-1.5">
+                          {provider.provider_name}
+                          {subscribedIds.includes(provider.provider_id) && (
+                            <HugeiconsIcon
+                              icon={CheckmarkCircle02Icon}
+                              className="text-primary h-3.5 w-3.5"
+                            />
+                          )}
+                        </span>
+                        {provider.price &&
+                          (type === "rent" || type === "buy") && (
+                            <span className="text-muted-foreground text-xs">
+                              {provider.price.formatted ??
+                                `${provider.price.amount} ${provider.price.currency}`}
+                            </span>
+                          )}
+                      </span>
                     </a>
                   ))}
                 </div>
               </div>
             );
           })}
+          {subscribedOnly &&
+            SECTION_ORDER.every(
+              (type) =>
+                !availability[type]?.some((p) =>
+                  subscribedIds.includes(p.provider_id),
+                ),
+            ) && (
+              <p className="text-muted-foreground text-sm">
+                None of your services have this title in {selectedCountry?.name}
+                .
+              </p>
+            )}
         </div>
       )}
     </div>
