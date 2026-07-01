@@ -2,19 +2,33 @@ import { Timestamp } from "firebase/firestore";
 
 export interface UserMedia {
   id: string;
-
-  mediaType: "movie" | "tv";
-
-  addedAt: Timestamp;
-
   watched: boolean;
   watchedAt: Timestamp | null;
-
-  favorite: boolean;
-
-  rating: number | null;
-  ratedAt: Timestamp | null;
+  rating?: number | null; // 1–5 stars
+  emoji?: string | null; // single emoji the user picked
+  ratedAt?: Timestamp | null;
+  addedAt?: Timestamp | null;
 }
 
-// What you need to add a new movie
-export type AddMediaInput = Pick<UserMedia, "id">;
+export interface UserList {
+  id: string;
+  name: string;
+  description?: string;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+  /** Cached count so you can display it without fetching the subcollection. */
+  mediaCount: number;
+}
+
+export interface UserListMedia {
+  id: string; // mediaId (TMDB id as string)
+  addedAt: Timestamp;
+  /** Snapshot of the title stored at add-time so the list renders without extra TMDB calls. */
+  title: string;
+  posterPath: string | null;
+  mediaType: "movie" | "tv";
+}
+
+export interface UserStats {
+  mediaCount: number; // total watched
+}

@@ -10,40 +10,23 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { useEffect, useState } from "react";
 import { WhereToWatchSummary } from "./where-to-watch-summary";
 import { ProviderCatalogEntry } from "@/lib/tmdb-provider-catalog";
-
-const PLACEHOLDER_QUOTES = [
-  "Type your Oscar-winning insights here...",
-  "Write your review before Rotten Tomatoes ruins it...",
-  "Drop your hot takes and cinematography rants here...",
-  "Document exactly why you are crying at 2:00 AM here...",
-  "Type your 'if they don't get together I'm suing' rants here...",
-  "Insert your emotional baggage caused by Season 4 here...",
-  "List all the reasons they should have just called the police...",
-  "Track the plot holes before you forget them...",
-  "Type your conspiracy theories about the ending here...",
-  "Future viral review goes here...",
-];
+import { Notes } from "../notes";
+import { UserOpinion } from "../user-opinion";
 
 export function WatchProvidersOverview({
   providers,
   userCountry,
   catalog,
+  mediaId,
 }: {
   providers: WatchProvidersResponse;
   /** ISO 3166-1 code to preselect on the "By country" tab, e.g. "US". */
   userCountry?: string;
   catalog: ProviderCatalogEntry[];
+  mediaId: number;
 }) {
   const { rightSidebarOpen, setRightSidebarOpen, setContent } =
     useRightSidebarOpen();
-
-  const [placeholder, setPlaceholder] = useState("Type your notes here...");
-
-  useEffect(() => {
-    // Pick a random quote only on the client side after mounting
-    const randomIndex = Math.floor(Math.random() * PLACEHOLDER_QUOTES.length);
-    setPlaceholder(PLACEHOLDER_QUOTES[randomIndex]);
-  }, []);
   if (!rightSidebarOpen)
     return (
       <div className="flex w-1/4 shrink-0 flex-col gap-4">
@@ -63,11 +46,7 @@ export function WatchProvidersOverview({
           <FieldLabel>Where to Watch</FieldLabel>
           <WhereToWatchSummary data={providers} country={userCountry} />
         </div>
-        <Field className="flex-1">
-          <FieldLabel htmlFor="notes">Notes</FieldLabel>
-          <Textarea id="notes" className="h-full" placeholder={placeholder} />
-        </Field>
-        <RatingSystem />
+        <UserOpinion mediaId={mediaId} />
       </div>
     );
   return null;

@@ -6,19 +6,18 @@ import { usePathname } from "next/navigation";
 import {
   SidebarContent,
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "../ui/sidebar";
 
-import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Home02Icon,
   LeftToRightListBulletIcon,
   Search01Icon,
   StarsIcon,
 } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 
 export function NavMain() {
   const pathname = usePathname();

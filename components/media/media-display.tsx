@@ -22,6 +22,7 @@ import RatingSystem from "./rating-system";
 import { Reviews } from "./reviews";
 import { TopCast } from "./top-cast";
 import { getProviderCatalog } from "@/lib/tmdb-provider-catalog";
+import { ListsView } from "./lists/list-view";
 
 export async function MediaDisplay({
   media,
@@ -168,12 +169,19 @@ export async function MediaDisplay({
             <p className="line-clamp-6 flex-1 overflow-y-auto">
               {media.overview}
             </p>
-            <MediaActions mediaId={media.id} youtubeUrl={youtubeUrl} />
+            <MediaActions
+              mediaId={media.id}
+              youtubeUrl={youtubeUrl}
+              title={title}
+              mediaType={isMovie ? "movie" : "tv"}
+              posterPath={media.poster_path}
+            />
           </div>
           <WatchProvidersOverview
             providers={providers}
             userCountry={country}
             catalog={catalog}
+            mediaId={media.id}
           />
         </div>
         <TopCast media={media} />

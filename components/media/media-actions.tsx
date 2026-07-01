@@ -2,13 +2,12 @@
 
 import { Button } from "@/components/ui/button";
 import { useRightSidebarOpen } from "@/context/right-sidebar-open-context";
-import { useMovieActions } from "@/hooks/useMediaActions";
-import { useUserMedia } from "@/hooks/useUserMedia";
+import { useMediaActions } from "@/hooks/useMediaActions";
+import { useMediaItem } from "@/hooks/useUserMedia";
 import { auth } from "@/lib/firebase";
 import {
   AddSquareIcon,
   Bookmark02Icon,
-  PlayIcon,
   PlayListIcon,
   Tick02Icon,
   ViewIcon,
@@ -20,28 +19,37 @@ import { useEffect } from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { toast } from "sonner";
 import { Card, CardContent } from "../ui/card";
-import RatingSystem from "./rating-system";
+import { AddToList } from "./lists/add-to-list";
+import { CreateListDialog } from "./lists/create-list-dialog";
 
 type Props = {
   mediaId: number;
   youtubeUrl: string | null;
+  title: string;
+  posterPath: string | null;
+  mediaType: "movie" | "tv";
 };
 
-export function MediaActions({ mediaId, youtubeUrl }: Props) {
-  const actions = useMovieActions();
-  const { media, userMediaLoading, userMediaError } = useUserMedia(
-    mediaId.toString(),
-  );
-  const { setRightSidebarOpen } = useRightSidebarOpen();
+export function MediaActions({
+  mediaId,
+  youtubeUrl,
+  title,
+  posterPath,
+  mediaType,
+}: Props) {
+  const actions = useMediaActions();
+  const { media, loading, error } = useMediaItem(mediaId.toString());
+  const { rightSidebarOpen, setRightSidebarOpen, setContent } =
+    useRightSidebarOpen();
   const [currentUser] = useAuthState(auth);
 
   const router = useRouter();
 
   useEffect(() => {
-    if (userMediaError) {
-      toast.error(userMediaError.message);
+    if (error) {
+      toast.error(error.message);
     }
-  }, [userMediaError]);
+  }, [error]);
 
   useEffect(() => {
     if (actions.error) {
@@ -55,7 +63,7 @@ export function MediaActions({ mediaId, youtubeUrl }: Props) {
         <CardContent className="flex items-center justify-center gap-2 p-0">
           <Button
             onClick={() => {
-              if (!userMediaLoading) {
+              if (!loading) {
                 if (currentUser) {
                   actions.markWatched(mediaId.toString(), !media?.watched);
                 } else {
@@ -84,11 +92,15 @@ export function MediaActions({ mediaId, youtubeUrl }: Props) {
           <Button
             variant={"secondary"}
             onClick={() => {
-              if (!userMediaLoading) {
-                setRightSidebarOpen(true);
-                actions.addMediaToList(
-                  "xiBiggcMsWhAVykmhsXu",
-                  mediaId.toString(),
+              if (!loading) {
+                setRightSidebarOpen(!rightSidebarOpen);
+                setContent(
+                  <AddToList
+                    mediaId={mediaId.toString()}
+                    title={title}
+                    mediaType={mediaType}
+                    posterPath={posterPath}
+                  />,
                 );
               }
             }}
