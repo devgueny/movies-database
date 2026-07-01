@@ -44,7 +44,11 @@ export function useMediaActions() {
       run((uid) => toggleWatched(uid, mediaId, watched)),
     saveDetails: (
       mediaId: string,
-      details: { rating?: number | null; emoji?: string | null },
+      details: {
+        rating?: number | null;
+        emoji?: string | null;
+        notes?: string | null;
+      },
     ) => run((uid) => saveMediaDetails(uid, mediaId, details)),
     removeMedia: (mediaId: string) => run((uid) => removeMedia(uid, mediaId)),
     // Lists

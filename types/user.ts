@@ -6,6 +6,7 @@ export interface UserMedia {
   watchedAt: Timestamp | null;
   rating?: number | null; // 1–5 stars
   emoji?: string | null; // single emoji the user picked
+  notes?: string | null;
   ratedAt?: Timestamp | null;
   addedAt?: Timestamp | null;
 }

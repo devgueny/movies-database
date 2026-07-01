@@ -14,7 +14,7 @@ export function UserOpinion({ mediaId }: { mediaId: number }) {
   }, [error]);
   return (
     <>
-      <Notes />
+      <Notes notes={media?.notes} mediaId={mediaId.toString()} />
       <RatingSystem
         mediaId={mediaId.toString()}
         mediaEmoji={media?.emoji}

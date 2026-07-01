@@ -77,7 +77,11 @@ export async function toggleWatched(
 export async function saveMediaDetails(
   uid: string,
   mediaId: string,
-  details: { rating?: number | null; emoji?: string | null },
+  details: {
+    rating?: number | null;
+    emoji?: string | null;
+    notes?: string | null;
+  },
 ) {
   await setDoc(
     mediaRef(uid, mediaId),

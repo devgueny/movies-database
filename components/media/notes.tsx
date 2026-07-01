@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Field, FieldLabel } from "../ui/field";
 import { Textarea } from "../ui/textarea";
+import { useMediaActions } from "@/hooks/useMediaActions";
 
 const PLACEHOLDER_QUOTES = [
   "Type your Oscar-winning insights here...",
@@ -16,18 +17,49 @@ const PLACEHOLDER_QUOTES = [
   "Type your conspiracy theories about the ending here...",
   "Future viral review goes here...",
 ];
-export function Notes() {
+export function Notes({
+  notes,
+  mediaId,
+}: {
+  notes?: string | null;
+  mediaId: string;
+}) {
   const [placeholder, setPlaceholder] = useState("Type your notes here...");
+  const [text, setText] = useState(notes || "");
+  const actions = useMediaActions();
+
+  // Sync state if the notes prop changes from the database externally
+  useEffect(() => {
+    if (notes !== undefined && notes !== null) {
+      setText(notes);
+    }
+  }, [notes]);
 
   useEffect(() => {
     // Pick a random quote only on the client side after mounting
     const randomIndex = Math.floor(Math.random() * PLACEHOLDER_QUOTES.length);
     setPlaceholder(PLACEHOLDER_QUOTES[randomIndex]);
   }, []);
+
+  // Save to Firestore when the user clicks away / stops typing
+  const handleBlur = async () => {
+    try {
+      await actions.saveDetails(mediaId, { notes: text });
+    } catch (error) {
+      console.error("Failed to save notes:", error);
+    }
+  };
   return (
     <Field className="flex-1">
       <FieldLabel htmlFor="notes">Notes</FieldLabel>
-      <Textarea id="notes" className="h-full" placeholder={placeholder} />
+      <Textarea
+        id="notes"
+        className="h-full"
+        placeholder={placeholder}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onBlur={handleBlur}
+      />
     </Field>
   );
 }
