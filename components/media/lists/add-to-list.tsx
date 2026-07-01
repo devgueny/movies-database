@@ -40,8 +40,6 @@ export function AddToList({
   const { createList, addToList, removeFromList, loading, error } =
     useMediaActions();
 
-  console.log(mediaType);
-
   useEffect(() => {
     if (error) {
       toast.error(error.message);

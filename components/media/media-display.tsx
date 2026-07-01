@@ -33,7 +33,6 @@ export async function MediaDisplay({
     ? ((await getPaletteFromImage(getPosterUrl(media.poster_path)))?.[0] ??
       "#000")
     : "#000";
-  console.log(dominantColor);
   const isMovie = "title" in media;
 
   const title = isMovie ? media.title : media.name;
@@ -57,7 +56,6 @@ export async function MediaDisplay({
   const genre = media.genres;
 
   const cast = media.credits?.cast.slice(0, 10);
-  console.log(cast);
 
   const trailer = media.videos?.results.find(
     (video) => video.type === "Trailer" && video.site === "YouTube",
@@ -73,8 +71,6 @@ export async function MediaDisplay({
     isMovie ? "movie" : "tv",
     media.id.toString(),
   );
-
-  console.log(media);
 
   const h = await headers();
 
