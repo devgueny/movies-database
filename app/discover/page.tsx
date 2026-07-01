@@ -19,7 +19,6 @@ export default async function DiscoverPage() {
   const popularTV = await getPopularTV();
   const upcomingMovies = await getUpcomingMovies();
   const anticipatedTV = await getAnticipatedTV();
-  console.log(upcomingMovies);
 
   return (
     <main>

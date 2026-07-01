@@ -2,11 +2,12 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   increment,
+  runTransaction,
   serverTimestamp,
   setDoc,
   updateDoc,
-  getDoc,
 } from "firebase/firestore";
 import { db } from "../firebase";
 
@@ -34,17 +35,38 @@ export async function toggleWatched(
   mediaId: string,
   watched: boolean,
 ) {
-  // setDoc+merge is safe whether or not the doc exists yet
-  await setDoc(
-    mediaRef(uid, mediaId),
-    { watched, watchedAt: watched ? serverTimestamp() : null },
-    { merge: true },
-  );
-  await setDoc(
-    statsRef(uid),
-    { mediaCount: increment(watched ? 1 : -1) },
-    { merge: true },
-  );
+  const mediaDoc = mediaRef(uid, mediaId);
+  const statsDoc = statsRef(uid);
+
+  await runTransaction(db, async (transaction) => {
+    const snap = await transaction.get(mediaDoc);
+
+    const previousWatched = snap.exists()
+      ? snap.data().watched === true
+      : false;
+
+    // Nothing changed
+    if (previousWatched === watched) {
+      return;
+    }
+
+    transaction.set(
+      mediaDoc,
+      {
+        watched,
+        watchedAt: watched ? serverTimestamp() : null,
+      },
+      { merge: true },
+    );
+
+    transaction.set(
+      statsDoc,
+      {
+        mediaCount: increment(watched ? 1 : -1),
+      },
+      { merge: true },
+    );
+  });
 }
 
 /**
@@ -65,12 +87,28 @@ export async function saveMediaDetails(
 }
 
 export async function removeMedia(uid: string, mediaId: string) {
-  // Decrement stats only if the media was watched
-  const snap = await getDoc(mediaRef(uid, mediaId));
-  if (snap.exists() && snap.data()?.watched) {
-    await setDoc(statsRef(uid), { mediaCount: increment(-1) }, { merge: true });
-  }
-  await deleteDoc(mediaRef(uid, mediaId));
+  const mediaDoc = mediaRef(uid, mediaId);
+  const statsDoc = statsRef(uid);
+
+  await runTransaction(db, async (transaction) => {
+    const snap = await transaction.get(mediaDoc);
+
+    if (!snap.exists()) {
+      return;
+    }
+
+    if (snap.data().watched) {
+      transaction.set(
+        statsDoc,
+        {
+          mediaCount: increment(-1),
+        },
+        { merge: true },
+      );
+    }
+
+    transaction.delete(mediaDoc);
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -82,8 +120,8 @@ export async function createList(
   name: string,
   description?: string,
 ) {
-  // Let Firestore generate the ID so the client doesn't have to manage IDs
   const ref = doc(listsCollectionRef(uid));
+
   await setDoc(ref, {
     name,
     description: description ?? "",
@@ -91,6 +129,7 @@ export async function createList(
     updatedAt: serverTimestamp(),
     mediaCount: 0,
   });
+
   return ref.id;
 }
 
@@ -106,9 +145,8 @@ export async function updateList(
 }
 
 export async function deleteList(uid: string, listId: string) {
-  // Deletes the list document only. Media subcollection docs orphan in
-  // Firestore (you'd need a Cloud Function or batch delete for a full wipe).
-  // For most apps this is fine — the subcollection simply becomes unreachable.
+  // Deletes only the list document.
+  // Media subcollection documents remain in Firestore but become unreachable.
   await deleteDoc(listRef(uid, listId));
 }
 
@@ -120,17 +158,32 @@ export async function addMediaToList(
   uid: string,
   listId: string,
   mediaId: string,
-  meta: { title: string; posterPath: string | null; mediaType: "movie" | "tv" },
+  meta: {
+    title: string;
+    posterPath: string | null;
+    mediaType: "movie" | "tv";
+  },
 ) {
-  // Write the media entry inside the list subcollection
-  await setDoc(listMediaRef(uid, listId, mediaId), {
-    addedAt: serverTimestamp(),
-    ...meta,
-  });
-  // Bump the cached count on the list document
-  await updateDoc(listRef(uid, listId), {
-    mediaCount: increment(1),
-    updatedAt: serverTimestamp(),
+  const listDoc = listRef(uid, listId);
+  const mediaDoc = listMediaRef(uid, listId, mediaId);
+
+  await runTransaction(db, async (transaction) => {
+    const snap = await transaction.get(mediaDoc);
+
+    // Already exists, don't increment twice.
+    if (snap.exists()) {
+      return;
+    }
+
+    transaction.set(mediaDoc, {
+      addedAt: serverTimestamp(),
+      ...meta,
+    });
+
+    transaction.update(listDoc, {
+      mediaCount: increment(1),
+      updatedAt: serverTimestamp(),
+    });
   });
 }
 
@@ -139,9 +192,22 @@ export async function removeMediaFromList(
   listId: string,
   mediaId: string,
 ) {
-  await deleteDoc(listMediaRef(uid, listId, mediaId));
-  await updateDoc(listRef(uid, listId), {
-    mediaCount: increment(-1),
-    updatedAt: serverTimestamp(),
+  const listDoc = listRef(uid, listId);
+  const mediaDoc = listMediaRef(uid, listId, mediaId);
+
+  await runTransaction(db, async (transaction) => {
+    const snap = await transaction.get(mediaDoc);
+
+    // Already removed, don't decrement twice.
+    if (!snap.exists()) {
+      return;
+    }
+
+    transaction.delete(mediaDoc);
+
+    transaction.update(listDoc, {
+      mediaCount: increment(-1),
+      updatedAt: serverTimestamp(),
+    });
   });
 }

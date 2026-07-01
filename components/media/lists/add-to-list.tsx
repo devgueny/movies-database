@@ -2,20 +2,11 @@
 
 import { CloseButton } from "@/components/sidebar/right-sidebar/close-button";
 import { TypographyH4 } from "@/components/typography/TypographyH4";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Card, CardHeader } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { useMediaActions } from "@/hooks/useMediaActions";
 import { useUserLists } from "@/hooks/useUserMedia";
 import { cn } from "@/lib/utils";
-import type { UserListMedia } from "@/types/user";
-import { Check, List, Plus } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { CreateListDialog } from "./create-list-dialog";
