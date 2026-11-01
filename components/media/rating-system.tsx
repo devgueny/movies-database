@@ -11,16 +11,19 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
 interface RatingSystemProps {
   mediaId: string;
+  mediaType: "movie" | "tv";
   mediaEmoji?: string | null;
   mediaRating?: number | null;
 }
 
 export default function RatingSystem({
   mediaId,
+  mediaType,
   mediaEmoji,
   mediaRating,
 }: RatingSystemProps) {
   const actions = useMediaActions();
+  const identity = { tmdbId: mediaId, mediaType };
 
   const currentActiveRating = mediaRating || 0;
   const [hover, setHover] = useState<number>(0);
@@ -30,7 +33,7 @@ export default function RatingSystem({
     const nextRating =
       currentRating === currentActiveRating ? 0 : currentRating;
 
-    await actions.saveDetails(mediaId, { rating: nextRating });
+    await actions.saveDetails(identity, { rating: nextRating });
   };
 
   return (
@@ -66,7 +69,7 @@ export default function RatingSystem({
       </div>
       <CustomEmojiPicker
         onChange={async (emoji) =>
-          await actions.saveDetails(mediaId, { emoji: emoji })
+          await actions.saveDetails(identity, { emoji: emoji })
         }
         mediaEmoji={mediaEmoji}
       />

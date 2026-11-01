@@ -76,6 +76,8 @@ export default async function HomePage() {
         {/* Stats */}
         <Stats />
 
+        {/* <ExportButtons /> */}
+
         <div className="mt-20">
           <DiscoverSection
             title="Trending right now"

@@ -10,7 +10,9 @@ import {
   saveMediaDetails,
   toggleWatched,
   updateList,
+  type ToggleWatchedMeta,
 } from "@/lib/user/mutations";
+import type { MediaIdentity } from "@/types/user";
 import { useCallback, useState } from "react";
 import { useAuthState } from "react-firebase-hooks/auth";
 
@@ -39,18 +41,20 @@ export function useMediaActions() {
   return {
     loading,
     error,
-    // Media
-    markWatched: (mediaId: string, watched: boolean) =>
-      run((uid) => toggleWatched(uid, mediaId, watched)),
+    // Media — now identified by { tmdbId, mediaType } instead of a bare id,
+    // since TMDB movie/tv ids can collide with each other.
+    markWatched: (meta: ToggleWatchedMeta, watched: boolean) =>
+      run((uid) => toggleWatched(uid, meta, watched)),
     saveDetails: (
-      mediaId: string,
+      identity: MediaIdentity,
       details: {
         rating?: number | null;
         emoji?: string | null;
         notes?: string | null;
       },
-    ) => run((uid) => saveMediaDetails(uid, mediaId, details)),
-    removeMedia: (mediaId: string) => run((uid) => removeMedia(uid, mediaId)),
+    ) => run((uid) => saveMediaDetails(uid, identity, details)),
+    removeMedia: (identity: MediaIdentity) =>
+      run((uid) => removeMedia(uid, identity)),
     // Lists
     createList: (name: string, description?: string) =>
       run((uid) => createList(uid, name, description)),

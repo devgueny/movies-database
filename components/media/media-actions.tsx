@@ -38,7 +38,8 @@ export function MediaActions({
   mediaType,
 }: Props) {
   const actions = useMediaActions();
-  const { media, loading, error } = useMediaItem(mediaId.toString());
+  const identity = { tmdbId: mediaId.toString(), mediaType };
+  const { media, loading, error } = useMediaItem(identity);
   const { rightSidebarOpen, setRightSidebarOpen, setContent } =
     useRightSidebarOpen();
   const [currentUser] = useAuthState(auth);
@@ -65,7 +66,10 @@ export function MediaActions({
             onClick={() => {
               if (!loading) {
                 if (currentUser) {
-                  actions.markWatched(mediaId.toString(), !media?.watched);
+                  actions.markWatched(
+                    { ...identity, title, posterPath },
+                    !media?.watched,
+                  );
                 } else {
                   router.push("/login");
                 }

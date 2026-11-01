@@ -1,7 +1,11 @@
 import { Timestamp } from "firebase/firestore";
 
 export interface UserMedia {
-  id: string;
+  id: string; // composite doc id, e.g. "movie-550"
+  tmdbId: string;
+  mediaType: "movie" | "tv";
+  title: string;
+  posterPath: string | null;
   watched: boolean;
   watchedAt: Timestamp | null;
   rating?: number | null; // 1–5 stars
@@ -32,4 +36,10 @@ export interface UserListMedia {
 
 export interface UserStats {
   mediaCount: number; // total watched
+}
+
+/** Shared identity fields used to build the composite Firestore doc id. */
+export interface MediaIdentity {
+  tmdbId: string;
+  mediaType: "movie" | "tv";
 }

@@ -4,19 +4,33 @@ import RatingSystem from "./rating-system";
 import { useMediaItem } from "@/hooks/useUserMedia";
 import { toast } from "sonner";
 
-export function UserOpinion({ mediaId }: { mediaId: number }) {
-  const { media, loading, error } = useMediaItem(mediaId.toString());
+interface UserOpinionProps {
+  mediaId: number;
+  mediaType: "movie" | "tv";
+}
+
+export function UserOpinion({ mediaId, mediaType }: UserOpinionProps) {
+  const { media, loading, error } = useMediaItem({
+    tmdbId: mediaId.toString(),
+    mediaType,
+  });
 
   useEffect(() => {
     if (error) {
       toast.error(error.message);
     }
   }, [error]);
+
   return (
     <>
-      <Notes notes={media?.notes} mediaId={mediaId.toString()} />
+      <Notes
+        notes={media?.notes}
+        mediaId={mediaId.toString()}
+        mediaType={mediaType}
+      />
       <RatingSystem
         mediaId={mediaId.toString()}
+        mediaType={mediaType}
         mediaEmoji={media?.emoji}
         mediaRating={media?.rating}
       />

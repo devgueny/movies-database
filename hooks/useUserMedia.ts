@@ -5,11 +5,13 @@ import { useCollection, useDocument } from "react-firebase-hooks/firestore";
 import { collection, doc, orderBy, query } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
 import type {
+  MediaIdentity,
   UserList,
   UserListMedia,
   UserMedia,
   UserStats,
 } from "@/types/user";
+import { mediaDocId } from "@/lib/user/mutations";
 
 // ---------------------------------------------------------------------------
 // Individual media tracking
@@ -18,7 +20,6 @@ import type {
 /** All media the user has interacted with (watched, rated, etc.) */
 export function useUserMedia() {
   const [user, authLoading] = useAuthState(auth);
-  // Fixed: was "movies", must match the "media" collection mutations write to
   const ref = user ? collection(db, "users", user.uid, "media") : null;
   const [snapshot, loading, error] = useCollection(ref);
 
@@ -31,10 +32,15 @@ export function useUserMedia() {
   return { media, loading: authLoading || loading, error, user };
 }
 
-/** Single media document — useful on a detail page. */
-export function useMediaItem(mediaId: string) {
+/**
+ * Single media document — useful on a detail page.
+ * Identified by { tmdbId, mediaType } since TMDB movie/tv ids can collide.
+ */
+export function useMediaItem(identity: MediaIdentity) {
   const [user, authLoading] = useAuthState(auth);
-  const ref = user ? doc(db, "users", user.uid, "media", mediaId) : null;
+  const ref = user
+    ? doc(db, "users", user.uid, "media", mediaDocId(identity))
+    : null;
   const [snapshot, loading, error] = useDocument(ref);
 
   const media = snapshot?.exists()

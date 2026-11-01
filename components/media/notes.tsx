@@ -20,10 +20,13 @@ const PLACEHOLDER_QUOTES = [
 export function Notes({
   notes,
   mediaId,
+  mediaType,
 }: {
   notes?: string | null;
   mediaId: string;
+  mediaType: "movie" | "tv";
 }) {
+  const identity = { tmdbId: mediaId, mediaType };
   const [placeholder, setPlaceholder] = useState("Type your notes here...");
   const [text, setText] = useState(notes || "");
   const actions = useMediaActions();
@@ -44,7 +47,7 @@ export function Notes({
   // Save to Firestore when the user clicks away / stops typing
   const handleBlur = async () => {
     try {
-      await actions.saveDetails(mediaId, { notes: text });
+      await actions.saveDetails(identity, { notes: text });
     } catch (error) {
       console.error("Failed to save notes:", error);
     }

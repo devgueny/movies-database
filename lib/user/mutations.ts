@@ -2,22 +2,33 @@ import {
   collection,
   deleteDoc,
   doc,
-  getDoc,
+  getDocs,
   increment,
   runTransaction,
   serverTimestamp,
   setDoc,
   updateDoc,
+  writeBatch,
 } from "firebase/firestore";
 import { db } from "../firebase";
+import type { MediaIdentity } from "@/types/user";
 
 // ---------------------------------------------------------------------------
 // Path helpers — one place to change if you rename collections
 // ---------------------------------------------------------------------------
 
+/**
+ * Movie and TV ids from TMDB are separate namespaces (movie 550 !== tv 550),
+ * so the Firestore doc id must encode media type or two different titles
+ * can collide and overwrite each other's watched state.
+ */
+export function mediaDocId({ mediaType, tmdbId }: MediaIdentity) {
+  return `${mediaType}-${tmdbId}`;
+}
+
 const userRef = (uid: string) => doc(db, "users", uid);
-const mediaRef = (uid: string, mediaId: string) =>
-  doc(db, "users", uid, "media", mediaId);
+const mediaRef = (uid: string, docId: string) =>
+  doc(db, "users", uid, "media", docId);
 const statsRef = (uid: string) => doc(db, "users", uid, "stats", "main");
 const listRef = (uid: string, listId: string) =>
   doc(db, "users", uid, "lists", listId);
@@ -25,17 +36,25 @@ const listMediaRef = (uid: string, listId: string, mediaId: string) =>
   doc(db, "users", uid, "lists", listId, "media", mediaId);
 const listsCollectionRef = (uid: string) =>
   collection(db, "users", uid, "lists");
+const listMediaCollectionRef = (uid: string, listId: string) =>
+  collection(db, "users", uid, "lists", listId, "media");
 
 // ---------------------------------------------------------------------------
 // Media actions
 // ---------------------------------------------------------------------------
 
+export interface ToggleWatchedMeta extends MediaIdentity {
+  title: string;
+  posterPath: string | null;
+}
+
 export async function toggleWatched(
   uid: string,
-  mediaId: string,
+  meta: ToggleWatchedMeta,
   watched: boolean,
 ) {
-  const mediaDoc = mediaRef(uid, mediaId);
+  const docId = mediaDocId(meta);
+  const mediaDoc = mediaRef(uid, docId);
   const statsDoc = statsRef(uid);
 
   await runTransaction(db, async (transaction) => {
@@ -53,6 +72,10 @@ export async function toggleWatched(
     transaction.set(
       mediaDoc,
       {
+        tmdbId: meta.tmdbId,
+        mediaType: meta.mediaType,
+        title: meta.title,
+        posterPath: meta.posterPath,
         watched,
         watchedAt: watched ? serverTimestamp() : null,
       },
@@ -76,7 +99,7 @@ export async function toggleWatched(
  */
 export async function saveMediaDetails(
   uid: string,
-  mediaId: string,
+  identity: MediaIdentity,
   details: {
     rating?: number | null;
     emoji?: string | null;
@@ -84,14 +107,19 @@ export async function saveMediaDetails(
   },
 ) {
   await setDoc(
-    mediaRef(uid, mediaId),
-    { ...details, ratedAt: serverTimestamp() },
+    mediaRef(uid, mediaDocId(identity)),
+    {
+      tmdbId: identity.tmdbId,
+      mediaType: identity.mediaType,
+      ...details,
+      ratedAt: serverTimestamp(),
+    },
     { merge: true },
   );
 }
 
-export async function removeMedia(uid: string, mediaId: string) {
-  const mediaDoc = mediaRef(uid, mediaId);
+export async function removeMedia(uid: string, identity: MediaIdentity) {
+  const mediaDoc = mediaRef(uid, mediaDocId(identity));
   const statsDoc = statsRef(uid);
 
   await runTransaction(db, async (transaction) => {
@@ -148,10 +176,19 @@ export async function updateList(
   });
 }
 
+/**
+ * Deletes the list doc AND its media subcollection. Previously this only
+ * deleted the list document, leaving orphaned (unreachable but still
+ * billed) docs behind in the `media` subcollection.
+ */
 export async function deleteList(uid: string, listId: string) {
-  // Deletes only the list document.
-  // Media subcollection documents remain in Firestore but become unreachable.
-  await deleteDoc(listRef(uid, listId));
+  const mediaSnap = await getDocs(listMediaCollectionRef(uid, listId));
+
+  const batch = writeBatch(db);
+  mediaSnap.docs.forEach((d) => batch.delete(d.ref));
+  batch.delete(listRef(uid, listId));
+
+  await batch.commit();
 }
 
 // ---------------------------------------------------------------------------

@@ -18,12 +18,14 @@ export function WatchProvidersOverview({
   userCountry,
   catalog,
   mediaId,
+  mediaType,
 }: {
   providers: WatchProvidersResponse;
   /** ISO 3166-1 code to preselect on the "By country" tab, e.g. "US". */
   userCountry?: string;
   catalog: ProviderCatalogEntry[];
   mediaId: number;
+  mediaType: "movie" | "tv";
 }) {
   const { rightSidebarOpen, setRightSidebarOpen, setContent } =
     useRightSidebarOpen();
@@ -46,7 +48,7 @@ export function WatchProvidersOverview({
           <FieldLabel>Where to Watch</FieldLabel>
           <WhereToWatchSummary data={providers} country={userCountry} />
         </div>
-        <UserOpinion mediaId={mediaId} />
+        <UserOpinion mediaId={mediaId} mediaType={mediaType} />
       </div>
     );
   return null;

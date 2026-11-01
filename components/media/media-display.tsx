@@ -80,7 +80,7 @@ export async function MediaDisplay({
     isMovie ? "movie" : "tv",
     media.id.toString(),
   );
-  const catalog = await getProviderCatalog("movie", country);
+  const catalog = await getProviderCatalog(isMovie ? "movie" : "tv", country);
 
   return (
     <>
@@ -178,6 +178,7 @@ export async function MediaDisplay({
             userCountry={country}
             catalog={catalog}
             mediaId={media.id}
+            mediaType={isMovie ? "movie" : "tv"}
           />
         </div>
         <TopCast media={media} />
